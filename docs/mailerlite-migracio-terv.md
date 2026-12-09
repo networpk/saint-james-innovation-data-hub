@@ -1,0 +1,361 @@
+# ActiveCampaign → MailerLite átállás – terv és roadmap
+
+Állapot: **tervezet, jóváhagyásra** · Készült: 2026-12-09 · Hatókör: az összes ActiveCampaign (AC) automatizmus, levél, névjegy és a foglaló app AC-szinkronja.
+
+Források (csak olvasás, semmit nem módosítottunk):
+- Data Hub adatbázis (Saint James Insights, Lovable/Supabase): `dim_ac_automation`, `dim_ac_campaign`, `dim_ac_message`, `fact_ac_contact`, `fact_ac_contact_automation` – **utolsó betöltés: 2026-10-28** (azóta az `ingest-ac` nem frissített, lásd 1.3).
+- Foglaló app (Saint James ALkalmassági, `4e4a2d01-…`): `supabase/functions/sync-activecampaign/{index,routing,tags}.ts`, `integration_settings` (`ac_*` kulcsok).
+
+---
+
+## 0. Röviden
+
+| | |
+|---|---|
+| **Mit viszünk át** | 20 aktív AC-automatizmusból **~12 MailerLite-workflow** lesz (a 9 orvosonkénti „Sikeres műtét” 2-re vonható össze), kb. **60–70 egyedi levél**. A 28 inaktív automatizmust nem építjük újra, csak archiváljuk a leveleiket. |
+| **Mit nem** | Egészségügyi jellegű címkék (terhesség, tompalátó, közel-/távollátó, dioptria), kemény visszapattanók, leiratkozottak, AC-specifikus CRM/deal/SMS-elemek. |
+| **Hogyan** | Három sáv párhuzamosan: **API-sáv** (csoportok, mezők, névjegy-import, ellenőrzés), **böngésző-sáv** (Claude in Chrome kattintja össze a workflow-kat és a leveleket „építőkártyák” alapján), **kód-sáv** (a foglaló app `sync-mailerlite` függvénye, átmenetileg kettős írással). |
+| **Autopilot-határ** | Claude **épít, de nem élesít**: minden workflow „inaktív/vázlat” állapotban készül, az aktiválást és az első éles küldést ember hagyja jóvá. |
+| **Időterv** | Előkészítés dec. 10–18. → 1. hullám építése dec. 21–23. → ünnepi befagyasztás → app-átállítás és import jan. 5–16. → 2–3. hullám jan. 19–30. → AC kifuttatása és lemondása február–március. |
+
+---
+
+## 1. Kiinduló állapot
+
+### 1.1 Számok
+- Névjegyek: **28 240**, ebből kemény visszapattanó **856**, az elmúlt 24 hónapban létrehozott **12 421**, az elmúlt 12 hónapban frissített **15 353**.
+- Automatizmusok: **48** (20 aktív, 28 inaktív), automatizmus-tagság: ~50 000.
+- Automatizmusokhoz kötött kampány (levélpéldány): **312**; tárolt levél-sablon (HTML): **441**.
+- AC fiók: `stjameshospital.api-us1.com`.
+
+### 1.2 A foglaló app mit ír ma az AC-be (`sync-activecampaign`)
+| Esemény | AC lista | AC címke | AC mezők |
+|---|---|---|---|
+| Kvíz kitöltés | `19` (`ac_list_id`) + közös `18` | eredmény címke: *Lencsecsere / Lézerműtét / ICLR kezelés / Lézer + Lencse kombináció / Nem alkalmas* | eredmény (`ac_field_result` – most üres), UTM Source/Medium/Campaign/Content/Term, Click ID típus, Landing oldal |
+| Foglalás (kész) | `31` (`ac_booking_list_id`) + közös `18` | `Időpontfoglalás` + állapot: `Időpont foglalva` | kezelés (`43`), időpont dátuma (`42`, Y-m-d), orvos (`44`), UTM-ek |
+| Foglalás – visszahívást kért | `31` + `18` | `Visszahívást kért` | mint fent |
+| Foglalás – elküldte, nem foglalt | `31` + `18` | `Visszahívást kért` + `Küldés után nem foglalt` | mint fent |
+| Félbehagyott foglalás (csak elérhetőség) | `18` (`ac_abandoned_list_id`) | `Félbehagyott foglalás` | UTM-ek |
+| Plasztika (`business_line = eszteika_plasztika`) | csak saját plasztikai lista (most **nincs beállítva** → kimarad) | saját címke | – |
+| Esztétika (`specialty = esztetika`) | **soha nem megy AC-be** | – | – |
+| Admin CRM: hívási státusz | – | – | `Hívási státusz` |
+
+Állapotváltáskor a függvény címkéket is **eltávolít** (pl. foglaláskor leveszi a `Félbehagyott foglalás`, `Visszahívást kért`, `Küldés után nem foglalt` címkét). Ezt a logikát MailerLite-csoportokra kell lefordítani (lásd 5.).
+
+### 1.3 Adatfrissesség – első teendő
+A Hub AC-adatai **2026-10-28 óta nem frissülnek** (minden automatizmusnál 0 belépő az utolsó 30 napban – ez nem valós, hanem a betöltés áll). A tervezett leltár ezért a 10-28-i állapotot tükrözi. Mielőtt bármit építünk, **friss leltár kell közvetlenül az AC-ből** (2.1 / F0 fázis), mert:
+- a Hubban nincs meg az automatizmusok **szerkezete** (trigger, várakozás, feltétel, cél) – csak a lépésszám;
+- sok automatizmus-levélnél (pl. *Sikeres Műtét*, *Lassjol-Új-Páciens-Flow*) a Hub nem töltötte be a levél tárgyát/HTML-jét.
+
+---
+
+## 2. Mit tud a MailerLite – mi megy API-val, mi csak kattintással
+
+| Feladat | API (autopilot, felhőből) | Böngésző (Claude in Chrome) | Megjegyzés |
+|---|---|---|---|
+| Csoportok létrehozása | ✅ | – | AC lista **és** címke → ML csoport |
+| Egyedi mezők létrehozása | ✅ | – | szöveg / szám / dátum típus |
+| Névjegyek importja, csoportba tétele | ✅ (tömeges import) | (CSV-import is) | csak hozzájárulással rendelkezők |
+| Automatizmus (workflow) **létrehozása** | ❌ (az API csak listáz/olvas) | ✅ | ezért kell a böngésző-sáv |
+| Workflow-levél szerkesztése | ❌ | ✅ | egyedi HTML-szerkesztő a magasabb csomagokban – **csomag ellenőrizendő** |
+| Workflow ellenőrzése (lépések, állapot) | ✅ olvasás | ✅ | az elkészült workflow-t API-val visszaolvassuk és összevetjük a kártyával |
+| Feladó, domain-hitelesítés (SPF/DKIM/DMARC) | ❌ | ✅ + DNS | DNS-t a domain kezelője állítja |
+| Webhook (feliratkozás, leiratkozás, visszapattanás → app/Hub) | ✅ | – | a Hub-riasztásokhoz |
+
+**Fogalmi leképezés**
+
+| ActiveCampaign | MailerLite | Átírási szabály |
+|---|---|---|
+| Lista | Csoport | `AC-lista: Kvíz` → csoport `kviz` |
+| Címke (tag) | Csoport | címke hozzáadás = csoportba tétel, címke törlés = csoportból kivétel |
+| Egyedi mező (`%PERS_…%`) | Egyedi mező (`{$mezo_kulcs}`) | lásd 5.2 |
+| Trigger: „feliratkozik listára” / „címkét kap” | Trigger: „csatlakozik csoporthoz” | |
+| Trigger: „mező megváltozik” | Trigger: „mező frissül” | |
+| Trigger: „dátum alapján” | Trigger: „dátum pontos egyezése” / „évforduló” | foglalás előtti emlékeztetőhöz |
+| Wait (idő) | Késleltetés | |
+| Wait until (feltételig) | Feltétel + késleltetés ciklus, vagy „várakozás adott napig/időpontig” | nincs 1:1 megfelelő – kártyán egyedileg |
+| If/Else | Feltétel (igen/nem ág) | csoporttagság, mező, levélaktivitás |
+| Goal (cél, kiugrás) | Feltétel + „ugrás lépésre” / külön leállító workflow | nincs 1:1 megfelelő |
+| Add/Remove tag | Csoporthoz ad / csoportból kivesz | |
+| Split test | A/B osztás | |
+| SMS, deal, CRM-feladat, webhook-lépés | **nincs** | kiváltás: app/Hub oldalon vagy elhagyás |
+| `%FIRSTNAME%`, `%EMAIL%` | `{$name}`, `{$email}` | |
+| `%UNSUBSCRIBELINK%` | `{$unsubscribe}` | kötelező minden levélben |
+| `%WEBCOPY%` | `{$url}` | |
+
+---
+
+## 3. Automatizmus-leltár és döntés
+
+Jelölés: **Á** = átvisszük, **Ö** = összevonva visszük át, **A** = archiváljuk (nem építjük újra, a levelek HTML-jét mentjük), **?** = döntés kell.
+
+### 3.1 Aktív automatizmusok (AC státusz = 1)
+
+| # | AC ID | Név | Tagok | Lépés | Levél | Döntés | Hullám | ML-workflow |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 72 | Vizsgálat visszajelző email 2023. március | 12 527 | 33 | 19 | **Á** | 1 | `W01 Kvíz-eredmény visszajelzés` (feltétel a kvíz-eredmény mezőre, ágankénti levél) |
+| 2 | 105 | Online időpontfoglalás | 544 | 3 | 2 | **Á** | 1 | `W02 Online foglalás visszaigazolás` |
+| 3 | 95 | Lassjol-Új-Páciens-Flow | 4 242 | 17 | 5 | **Á** | 1 | `W03 Új páciens nurture` |
+| 4 | 97 | Lassjol-mar-volt-vizsgalaton-Flow | 41 | 15 | 10 | **Á** | 1 | `W04 Már volt vizsgálaton` |
+| 5 | 83 | Ő fog jelentkezni | 508 | 2 | 1 | **Á** | 1 | `W05 Ő fog jelentkezni` |
+| 6 | 88 | vizsgálatra jelentkezők 2024.ősz | 2 437 | 2 | 1 | **?** (szezonális – beolvad W01-be?) | 1 | – |
+| 7 | 45, 76, 77, 78 | Sikeres Műtét (Lézer) + KRISTÓF / Erika / Lóri | 392+138+47+40 | 5–6 | 4 ×4 | **Ö** | 2 | `W06 Sikeres műtét – Lézer` (orvos mező szerinti feltétel az aláíráshoz/levélhez) |
+| 8 | 46, 79, 80, 81, 82 | Sikeres Műtét (Lencse) + Kristóf / Erika / Éva / Lóri | 207+59+3+11+19 | 5–6 | 5 ×5 | **Ö** | 2 | `W07 Sikeres műtét – Lencse` |
+| 9 | 91 | értékeljen minket | 0 | – | 1 | **Á** (W06/W07 végére fűzve) | 2 | része W06/W07-nek |
+| 10 | 103 | Szemészeti tájékoztató | 121 | 1 | 1 | **Á** | 2 | `W08 Szemészeti tájékoztató` |
+| 11 | 10 | Lézeres remarketing | 688 | 38 | 9 | **Á** | 3 | `W09 Remarketing – Lézer` |
+| 12 | 59 | Lencsés remarketing | 0 | – | 12 | **?** – a levelek nagy része a lézeres sorozat másolata (tárgyak: „lézeres látásjavítás…”) → **tartalmi javítás kell** | 3 | `W10 Remarketing – Lencse` |
+| 13 | 98 | St James-Plasztika-Flow | 943 | 20 | 14 | **Á** (plasztika külön csoportokkal) – **figyelem:** az 1. levél tárgya „…élesebb látáshoz”, ellenőrizendő | 3 | `W11 Plasztika nurture` |
+| 14 | 102 | Saint James – Plasztika – Referenciák feliratkozó flow | 89 | 3 | 2 | **Á** | 3 | `W12 Plasztika referenciák` |
+| 15 | 92 | Automation for reading "Mellplasztika" | 5 347 | 0 | 0 | **?** – levél nélküli, valószínűleg űrlap-/címkéző automatizmus | 3 | – |
+
+> A 7–8. sorban 9 AC-automatizmus 2 ML-workflow-vá válik: a levelek orvosonként csak az aláírásban/megszólításban térnek el (ellenőrizendő a friss leltárban). Ehhez az **orvos** mező (`orvos`) kell a feliratkozón, amit a foglaló app már ma is küld (`ac_booking_field_doctor`).
+
+### 3.2 Inaktív automatizmusok (AC státusz = 2) – archiválás
+
+Nem építjük újra, de a leveleiket HTML-ben elmentjük (`docs/mailerlite/archiv/`), hogy később felhasználhatók legyenek.
+
+| AC ID | Név | Tagok | Levél | Megjegyzés |
+|---|---|---|---|---|
+| 9 | Online teszt form – Vizsgálatra NEM jelentkezők **EZT HASZNÁLJUK** | 7 091 | 12 | **? – a neve szerint használt, de inaktív.** Ellenőrizni kell, nem ez-e a valódi fő flow. |
+| 5 | Vizsgálatra jelentkező űrlap kitöltések **EZT HASZNÁLJUK** | 6 197 | 11 | **? – mint fent** |
+| 75 | Vizsgálatra jelentkezés teszt szegmentáció Funnel 2023 – **Ne kapcsold ki!** | 3 024 | 1 | **? – mint fent** |
+| 71 | Online teszt/vizsgálat kitöltés visszajelző email 2023 | 6 742 | 8 | valószínűleg a 72 elődje |
+| 86 | Webinárium I. | 371 | 5 | |
+| 42, 44, 93, 84 | Nem foglalt műtét időpontot (Lézer / Lencse / copy), Műtétre nem kért időpontot | 33 / 0 / 0 / 0 | 3–5 | tartalmilag hasznos lehet egy jövőbeli „műtétre nem foglalt” workflow-hoz |
+| 22 | Lencsés remarketing (régi) | 17 | 5 | |
+| 34, 35, 8 | Online teszt form ÚJ…, saintjameshungary.hu vizsgálatra jelentkezés 2023 – Nem kell!, Online teszt és vizsgálatra jelentkezés… | 16 / 64 / 2 | 19 / 15 / 8 | |
+| 41, 51, 49 | Nem jött vizsgálatra, SMS nem jött vizsgálatra, SMS emlékeztető | 1 / 0 / 0 | 3 / 0 / 0 | SMS-t az ML nem küld |
+| 7, 55, 56, 58, 73, 74, 87, 89, 90, 96 | Tompalátó, FB Custom Audience (×2), hibás szám, Regisztrációk (×2), Automation 35/37/43, Calculator | 0 | 0–3 | |
+
+---
+
+## 4. Adatvédelmi szabályok (kötelező, minden fázisra)
+
+1. **Egészségügyi jellegű címkék nem kerülnek át**: `nemterhes`, `terhes`, `tompalato`, `nemtompalato`, `kozellato`, `tavollato`, `Vizsgálat típusa`, dioptria-jellegű címkék (`CYL/AX …`, `75x105 Jobb BC…`), `lézerrealkalmas`, `lencsérealkalmas`. Ha egy workflow ezekre ágazik el, az ágat **kvíz-eredmény (érdeklődés)** alapú ágra cseréljük.
+2. A **kvíz-eredmény / kezelés-érdeklődés** (Lézerműtét, Lencsecsere…) már ma is az AC-ben van; átvitele marketing-érdeklődésként javasolt, de **jogi jóváhagyás kell** (különleges adatkategória-e).
+3. **Plasztika és szemészet szétválasztása megmarad**: plasztikai lead soha nem kerülhet szemészeti vagy közös csoportba (a `routing.ts` szabálya ML-ben is). **Esztétika továbbra sem megy** a levelezőrendszerbe.
+4. Csak azokat a névjegyeket importáljuk, akiknek van érvényes hozzájárulása (hírlevél/űrlap), és **nem** leiratkozott, **nem** kemény visszapattanó.
+5. MailerLite adatfeldolgozói szerződés (DPA) aláírása az első import **előtt**.
+6. A Hubba továbbra sem kerül e-mail cím – csak hash (`email_hash`), mint ma.
+
+---
+
+## 5. MailerLite célszerkezet
+
+### 5.1 Csoportok
+
+Elnevezés: `<üzletág>_<típus>_<név>`, kisbetű, ékezet nélkül (szűrés és API miatt).
+
+| ML csoport | Forrás (AC) | Ki teszi bele | Mit indít |
+|---|---|---|---|
+| `szem_lista_kviz` | lista 19 | app: kvíz kitöltés | W01 |
+| `szem_lista_foglalas` | lista 31 | app: foglalás | W02 |
+| `szem_lista_kozos` | lista 18 | app: minden szemészeti lead | – |
+| `szem_allapot_idopont_foglalva` | címke *Időpont foglalva* | app | W02, kilépés a nurture-ből |
+| `szem_allapot_visszahivas` | címke *Visszahívást kért* | app | – (CRM) |
+| `szem_allapot_kuldes_utan_nem_foglalt` | címke *Küldés után nem foglalt* | app | W03 |
+| `szem_allapot_felbehagyott` | címke *Félbehagyott foglalás* | app | W03 (vagy külön rövid sorozat) |
+| `szem_erdeklodes_lezer` / `_lencse` / `_iclr` / `_kombinalt` / `_nem_alkalmas` | eredmény-címkék | app | W01 ágai, W09/W10 |
+| `szem_flow_uj_paciens` | `uj-paciens-email-flow` | import + W01 vége | W03 |
+| `szem_flow_volt_vizsgalaton` | (97 trigger – friss leltárból) | recepció/import | W04 |
+| `szem_flow_o_fog_jelentkezni` | `ofogjelentkezni` | kézi | W05 |
+| `szem_mutet_lezer_sikeres` | `sikeresmutetlezer*` (5 címke összevonva) | kézi / később Dokirex | W06 |
+| `szem_mutet_lencse_sikeres` | `sikeresmutetlencse*` (6 címke összevonva) | kézi / később Dokirex | W07 |
+| `szem_hirlevel` | `hirlevel` | import | kampánylevelek |
+| `pla_lista_foglalas`, `pla_allapot_felbehagyott`, `pla_flow_nurture`, `pla_referenciak` | plasztikai listák/címkék | app (ha beállítják) / űrlap | W11, W12 |
+| `rendszer_teszt` | – | csak tesztcímek | minden workflow tesztje |
+
+### 5.2 Mezők
+
+| ML mező kulcs | Típus | AC megfelelő | Forrás |
+|---|---|---|---|
+| `name`, `last_name`, `phone` | beépített | firstName, lastName, phone | app |
+| `kviz_eredmeny` | szöveg | `ac_field_result` (ma üres!) + eredmény-címke | app |
+| `kezeles` | szöveg | mező 43 | app |
+| `idopont_datum` | **dátum** | mező 42 | app – erre épülhet „vizsgálat előtt 1 nappal” emlékeztető |
+| `orvos` | szöveg | mező 44 | app – W06/W07 elágazása |
+| `hivasi_statusz` | szöveg | *Hívási státusz* | app admin CRM |
+| `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `click_id_tipus`, `landing_oldal` | szöveg | UTM-mezők | app |
+| `uzletag` | szöveg (`szemeszet` / `eszteika_plasztika`) | – | app |
+| `ac_contact_id` | szám | AC contact id | import (visszakereshetőség, később törölhető) |
+
+---
+
+## 6. Végrehajtás autopilotban
+
+### 6.1 A három sáv
+
+```
+                 ┌──────────────────────────────────────────────┐
+ AC (forrás) ───►│ F0 Leltár-export (API, felhőből)             │──► docs/mailerlite/leltar/*.json
+                 └──────────────────────────────────────────────┘
+                                   │
+                    ┌──────────────┼───────────────────────┐
+                    ▼              ▼                       ▼
+         API-sáv (felhő)   Böngésző-sáv (Chrome)     Kód-sáv (Lovable)
+         csoportok, mezők  workflow + levelek        sync-mailerlite
+         import, webhook   építőkártyák alapján      kettős írás → csak ML
+         ellenőrző olvasás  INAKTÍV állapotban
+                    └──────────────┬───────────────────────┘
+                                   ▼
+                     Emberi jóváhagyás → aktiválás
+```
+
+- **API-sáv** – ebből a munkamenetből fut (Composio MailerLite/ActiveCampaign kapcsolaton vagy API-kulccsal). Ide tartozik minden, amit a MailerLite API enged.
+- **Böngésző-sáv** – **a saját gépeden**, a Claude in Chrome bővítménnyel, bejelentkezett MailerLite-fiókkal. Ez a felhős munkamenet nem tud a böngésződben kattintani; a Chrome-os Claude az itt elkészített **építőkártyákat** követi. (Alternatíva: Remote Control-lal a gépedet csatolni ehhez a munkamenethez.)
+- **Kód-sáv** – Lovable-ben a foglaló appon; a promptokat itt készítjük elő, te küldöd el (vagy Lovable MCP-n keresztül, jóváhagyás után).
+
+### 6.2 Építőkártya (minden workflow-hoz egy fájl)
+
+Hely: `docs/mailerlite/kartyak/W01-kviz-eredmeny.md` stb. Az F0 leltárból generáljuk, ember átnézi, aztán a Chrome-os Claude ez alapján épít. Szerkezete:
+
+```markdown
+# W01 Kvíz-eredmény visszajelzés   (AC forrás: #72)
+Állapot: [ ] kártya kész  [ ] átnézve  [ ] felépítve (inaktív)  [ ] API-ellenőrzés OK  [ ] tesztlevél OK  [ ] AKTÍV
+
+## Beállítások
+- Név: W01 Kvíz-eredmény visszajelzés
+- Trigger: csatlakozik csoporthoz → szem_lista_kviz
+- Ismételt belépés: nem
+- Feladó: Saint James Szemészeti Központ <…@…>   Válaszcím: …
+
+## Lépések
+1. Feltétel: kviz_eredmeny = "Lézerműtét"
+   - IGEN → 2a   NEM → 3
+2a. Levél „Online alkalmassági teszt eredménye – lézer” (HTML: levelek/W01-2a.html)
+   → Késleltetés 2 nap → …
+...
+
+## Levelek
+| Lépés | Tárgy | Előnézeti szöveg | HTML-fájl | AC message_id |
+|---|---|---|---|---|
+
+## Ellenőrzés
+- API-visszaolvasás: lépésszám = N, trigger csoport = szem_lista_kviz
+- Tesztcím: rendszer_teszt csoport, mind az 5 eredménytípussal
+```
+
+A levelek HTML-jét az F0 exportból készítjük elő: AC merge tagek cseréje ML-re (2. fejezet táblázata), AC-követőlinkek és `%UNSUBSCRIBELINK%` cseréje, képek abszolút URL-re, feladó/láb egységesítése. Ha a csomag nem tartalmaz egyedi HTML-szerkesztőt, a Chrome-os Claude a drag-and-drop szerkesztőben szöveg+kép blokkokból építi újra (lassabb, ezért a csomagválasztás fontos – 9. fejezet).
+
+### 6.3 Chrome-os indító prompt (sablon)
+
+> Nyisd meg a MailerLite-ot (app.mailerlite.com) egy új lapon. Kövesd a mellékelt építőkártyát (`W01-…md`) lépésről lépésre: hozd létre a workflow-t a megadott néven, triggerrel és lépésekkel; minden levélnél a kártyán megadott tárgyat, előnézeti szöveget és HTML-t használd. **Ne aktiváld a workflow-t, ne küldj levelet, ne módosíts meglévő csoportot, feliratkozót vagy beállítást.** Ha egy lépés nem építhető meg pontosan úgy, ahogy a kártyán áll, állj meg és írd le, mi tér el. A végén készíts képernyőképet a workflow-ról, és írd ki a workflow azonosítóját az URL-ből.
+
+Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a workflow-t, és pipáljuk a kártyát.
+
+### 6.4 Biztonsági korlátok az autopilotra
+- Claude **nem aktivál** workflow-t és **nem küld** kampányt; ezt mindig ember kapcsolja be.
+- Névjegy-import csak a jóváhagyott, szűrt CSV-ből, először 20 fős tesztcsoporttal.
+- Az AC-ben semmit nem törlünk/kapcsolunk ki, amíg a hozzá tartozó ML-workflow nem fut élesen legalább egy hétig.
+- Minden lépés naplózva: a kártyák állapot-sora és a `docs/mailerlite/naplo.md`.
+
+---
+
+## 7. A foglaló app átállítása (kód-sáv)
+
+1. **Új Edge Function `sync-mailerlite`** a meglévő mintájára, ugyanazokkal a tiszta függvényekkel:
+   - `routing.ts` változatlan logika, de AC listák helyett ML csoport-ID-k (`ml_group_kviz`, `ml_group_foglalas`, `ml_group_kozos`, `ml_group_felbehagyott`, plasztikai változatok);
+   - `tags.ts` → `groups.ts`: ugyanaz az állapotdöntés (`draft / booked / callback / submitted`), a „címke hozzáadás/eltávolítás” csoportba tétel/kivétel lesz;
+   - feliratkozó upsert: `POST /api/subscribers` (e-mail, név, telefon, mezők, csoportok) – egy hívás, idempotens;
+   - csoportból kivétel: `DELETE /api/subscribers/{id}/groups/{group_id}`;
+   - `call_status` akció → `hivasi_statusz` mező;
+   - meglévő tesztek átvétele (`esztetika.test.ts`, `specialties.test.ts`, `acTags.test.ts` → `mlGroups.test.ts`, `securityGates.test.ts`).
+2. **Kapcsoló** az `integration_settings`-ben: `email_provider = ac | both | ml`. Átmenetben `both` (kettős írás), élesítés után `ml`.
+3. **Új oszlopok** a `leads` táblán: `synced_to_ml boolean`, `ml_synced_at timestamptz` (a `synced_to_ac` marad a visszakövethetőségért).
+4. Admin felület: *ActiveCampaign integráció* fül mellé *MailerLite integráció* (API-kulcs **titokként**, nem a táblában nyíltan; csoport- és mező-ID-k).
+5. A Hub `ac_sync_gap` riasztásának ML-megfelelője (7. fejezet / Hub).
+
+### Data Hub
+- Új betöltő: `ingest-mailerlite` (csoportok, workflow-k, workflow-aktivitás, kampány-statisztika) → `dim_ml_*`, `fact_ml_*` táblák az AC-réteg mintájára, e-mail helyett hash-sel.
+- A lead-életút nézetek (`lead_journey_ac` stb.) kapnak egy szolgáltató-független változatot (`lead_journey_email`), hogy a dashboard átálláskor ne törjön.
+- A leállt `ingest-ac` cron javítása (vagy tudatos leállítása) – a régi AC-adatok archívumként maradnak.
+
+---
+
+## 8. Névjegy-migráció
+
+1. **Export** AC-ből (API): e-mail, név, telefon, listatagság, címkék, a 5.2 mezői, státusz (aktív / leiratkozott / visszapattant), hozzájárulás forrása és dátuma.
+2. **Szűrés**: kemény visszapattanó (856) és leiratkozott ki; egészségügyi címkék ki; csak 5.1-ben szereplő csoportokra képezzük le.
+3. **Aktivitás szerinti döntés** (?): a 24 hónapnál régebben inaktív névjegyeket (kb. 13–15 ezer) javasolt **nem** importálni vagy csak egy újra-engedélyező kampány után – ez a kézbesíthetőséget és a díjat is védi.
+4. **Tesztimport** 20 névjeggyel (`rendszer_teszt`), ellenőrzés API-val, aztán teljes import csoportonként.
+5. A **folyamatban lévő** AC-automatizmus-tagokat **nem** importáljuk workflow-triggerelő csoportba (különben duplán kapnának levelet) – ők az AC-ben futnak ki (10. fejezet).
+
+---
+
+## 9. Előfeltételek, döntések
+
+| # | Mit | Ki | Határidő |
+|---|---|---|---|
+| D1 | MailerLite csomag kiválasztása (névjegyszám a szűrés után; **egyedi HTML-szerkesztő** és több feladó kell-e) | Te | dec. 12. |
+| D2 | Feladó domain(ek) és DNS-hozzáférés (SPF, DKIM, DMARC) – szemészet és plasztika külön feladónéven | Te + domain-kezelő | dec. 15. |
+| D3 | A 9, 5, 75 sz. („EZT HASZNÁLJUK”, „Ne kapcsold ki!”) inaktív automatizmusok sorsa | Te / marketing | dec. 12. |
+| D4 | Lencsés remarketing (59) tartalma – a lézeres levelek másolatai, új szöveg kell-e | marketing | jan. 9. |
+| D5 | Inaktív névjegyek: import / újra-engedélyezés / elhagyás | Te | dec. 18. |
+| D6 | Kvíz-eredmény (kezelés-érdeklődés) átvitele – jogi jóváhagyás | jogi / DPO | dec. 18. |
+| D7 | AC előfizetés megújulási dátuma (meddig fut párhuzamosan) | Te | dec. 12. |
+| D8 | Plasztikai ág: kap-e saját ML-csoportokat most (ma az app nem küldi, mert nincs AC-lista beállítva) | Te | jan. 9. |
+
+---
+
+## 10. Roadmap
+
+### F0 – Hozzáférés és friss leltár · dec. 10–12.
+- [ ] ActiveCampaign és MailerLite összekötése ehhez a munkamenethez (Composio) – **olvasási** jog elég az AC-hez.
+- [ ] AC teljes export JSON-ba: automatizmusok + **blokkok** (trigger, wait, if/else, goal, action), levelek (tárgy, előnézet, HTML), listák, címkék, mezők → `docs/mailerlite/leltar/`.
+- [ ] A 3. fejezet táblázatának frissítése a friss számokkal; a „?” döntések (D3, D7) lezárása.
+- [ ] MailerLite fiók: DPA, csomag (D1), fiók-jóváhagyás (az ML új fiókot az első küldés előtt átvizsgál).
+
+### F1 – MailerLite alapok · dec. 14–18.
+- [ ] Domain-hitelesítés (D2), feladók, alapértelmezett lábléc (cím, leiratkozás), márkasablon.
+- [ ] Csoportok (5.1) és mezők (5.2) létrehozása API-val; ID-k rögzítése `docs/mailerlite/azonositok.md`-ben.
+- [ ] Webhookok: leiratkozás, visszapattanás → app/Hub.
+- [ ] Levelek konvertálása (merge tagek, linkek), építőkártyák W01–W05 elkészítése és átnézése.
+
+### F2 – 1. hullám építése (inaktív) · dec. 21–23.
+- [ ] Chrome: W01, W02, W03, W04, W05 felépítése a kártyák alapján (inaktív).
+- [ ] API-visszaolvasás és összevetés a kártyákkal.
+- [ ] Tesztlevelek a `rendszer_teszt` csoportnak, minden ágra (5 kvíz-eredmény, 4 foglalási állapot).
+
+**Ünnepi befagyasztás dec. 24. – jan. 4.: éles változtatás nincs.**
+
+### F3 – App-átállítás és 1. hullám élesítése · jan. 5–16.
+- [ ] Lovable: `sync-mailerlite` + kapcsoló + tesztek (7. fejezet); `email_provider = both`.
+- [ ] 2–3 napos kettős írás, egyezés-ellenőrzés: minden új lead AC-ben **és** ML-ben is a jó csoportban van.
+- [ ] Névjegy-import (8. fejezet), előbb teszt, aztán teljes.
+- [ ] **Élesítés:** W01–W05 aktiválása (ember), `email_provider = ml`. Az érintett AC-automatizmusokba ettől kezdve nem lép be új névjegy.
+- [ ] Első hét napi figyelés: kézbesítés, megnyitás, visszapattanás, panasz, hiányzó csoport.
+
+### F4 – 2. és 3. hullám · jan. 19–30.
+- [ ] Kártyák és Chrome-építés: W06–W08 (műtét utáni, tájékoztató), majd W09–W12 (remarketing, plasztika).
+- [ ] D4 és D8 döntések szerint a tartalmak.
+- [ ] Élesítés hullámonként, ugyanazzal a teszt → aktiválás menettel.
+
+### F5 – Hub és lezárás · feb. 2. – márc.
+- [ ] `ingest-mailerlite`, szolgáltató-független lead-életút nézet, riasztások ML-re.
+- [ ] AC kifuttatása: a leghosszabb futó AC-automatizmus utolsó lépéséig (a friss leltár késleltetéseiből számoljuk) az AC fut, új belépő nélkül.
+- [ ] AC végső export archiválása (névjegyek, levelek, statisztikák), `sync-activecampaign` kikapcsolása, AC-kulcs törlése az appból.
+- [ ] AC előfizetés lemondása (D7).
+
+---
+
+## 11. Átállás és visszaállítás
+
+- **Átállás:** az app kapcsolója (`email_provider`) dönti el, hova mennek az új leadek. Az átállás pillanata egy beállítás-módosítás, kódtelepítés nélkül.
+- **Visszaállítás:** ha az ML élesítés után 48 órán belül hiba van (nem mennek ki a levelek, rossz ág), a kapcsoló vissza `ac`-ra; az AC-automatizmusok addig érintetlenek, tehát azonnal újra működnek.
+- **Dupla levél elleni védelem:** kettős írás alatt az ML-workflow-k **inaktívak**; csak az `ml` állásra váltáskor aktiváljuk őket, és ugyanekkor kerülnek ki az AC triggerelő listáiból az új leadek.
+
+---
+
+## 12. Kockázatok
+
+| Kockázat | Hatás | Kezelés |
+|---|---|---|
+| Az AC-automatizmus logikája (wait until, goal) nem képezhető le 1:1 | eltérő levélütemezés | kártyán egyedi megoldás + jóváhagyás; egyszerűsítés, ahol lehet |
+| ML fiók-jóváhagyás késik / új domain hírneve alacsony | levelek spambe kerülnek | DNS korán; az import után fokozatos küldési volumen; csak aktív névjegyek |
+| Egyedi HTML-szerkesztő nincs a csomagban | sokkal lassabb újraépítés | D1-ben dönteni |
+| Egészségügyi adat kerül az ML-be | jogi kockázat | 4. fejezet szabályai, import előtti szűrőlista, D6 |
+| Plasztikai lead szemészeti csoportba kerül | adatvédelmi és márka-kockázat | `routing.ts` szabály és tesztje átkerül a `sync-mailerlite`-ba |
+| Dupla levél az átállásnál | panasz, leiratkozás | 11. fejezet |
+| A Hub AC-adatai állnak (10-28 óta) | elavult leltár | F0 friss export közvetlenül az AC-ből |
+| Chrome-os kattintás félremegy | hibás workflow | inaktív állapot + API-visszaolvasás + tesztlevelek, élesítés csak emberi jóváhagyással |

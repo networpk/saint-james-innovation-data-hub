@@ -1,6 +1,6 @@
 # Saint James Innovation Data Hub
 
-Backend, adatmodell és integrációk (a UI Lovable-ben készül). Koncepció: [`docs/koncepcio.md`](docs/koncepcio.md), foglaló-app integráció: [`docs/idopontfoglalo-integracio.md`](docs/idopontfoglalo-integracio.md).
+Backend, adatmodell és integrációk (a UI Lovable-ben készül). Koncepció: [`docs/koncepcio.md`](docs/koncepcio.md), foglaló-app integráció: [`docs/idopontfoglalo-integracio.md`](docs/idopontfoglalo-integracio.md), ActiveCampaign → MailerLite átállás: [`docs/mailerlite-migracio-terv.md`](docs/mailerlite-migracio-terv.md).
 
 ## Állapot
 | Elem | Állapot |
