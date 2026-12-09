@@ -349,6 +349,20 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 
 ---
 
+### Gyorsított változat – teljes munkaidős részvétellel (minden munkanap 18:00-ig)
+
+Feltétel: a döntések (D1, D3, D5, D7) az 1. nap délelőttjén megszületnek, a Chrome-os gép egész nap fut, a jóváhagyásokat azonnal megadod.
+
+| Nap | Felhő (ez a munkamenet) | Chrome (a te gépeden) | Te |
+|---|---|---|---|
+| **1. – dec. 10. (cs)** | Fiókok bekötése, AC-export (~1 óra), csoportok + mezők API-val, W01–W05 kártyák és levél-HTML | délután: W01 indul | döntések, MailerLite-csomag, DPA, fiók-jóváhagyás kérése, kártyák átnézése |
+| **2. – dec. 11. (p)** | W06–W12 kártyák; `sync-mailerlite` megírása (Lovable) | W01–W05 befejezése | kártyák átnézése, tesztlevelek megnézése |
+| **3. – dec. 14. (h)** | visszaolvasásos ellenőrzés, app-tesztek tesztcímekkel, import-CSV + 20 fős próbaimport | W06–W12 | tesztlevelek, tartalmi javítások (D4) |
+| **4. – dec. 15. (k)** | Hub `ingest-mailerlite`, hibajavítások, DNS-rekordlista | javítások | **minden kész, inaktív** – go/no-go |
+| **5–6. – dec. 16–17.** | DNS után: feladó-csere, végső teszt, teljes import | feladó-csere 12 workflow-ban | DNS beállítása, élesítés jóváhagyása |
+
+Élesítés: **„A” változat** – dec. 17-én csak az 1. hullám (W01–W05), a többi jan. 5-től; ez csak akkor javasolt, ha az ünnepek alatt valaki naponta ránéz a riasztásokra. **„B” változat (javasolt)** – dec. 15-re minden kész és inaktív, a DNS és az élesítés jan. 5–7. között.
+
 ## 11. Átállás és visszaállítás
 
 - **Átállás:** az app kapcsolója (`email_provider`) dönti el, hova mennek az új leadek. Az átállás pillanata egy beállítás-módosítás, kódtelepítés nélkül.
