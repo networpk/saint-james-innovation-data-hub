@@ -16,7 +16,7 @@ Források (csak olvasás, semmit nem módosítottunk):
 | **Mit nem** | Egészségügyi jellegű címkék (terhesség, tompalátó, közel-/távollátó, dioptria), kemény visszapattanók, leiratkozottak, AC-specifikus CRM/deal/SMS-elemek. |
 | **Hogyan** | Három sáv párhuzamosan: **API-sáv** (csoportok, mezők, névjegy-import, ellenőrzés), **böngésző-sáv** (Claude in Chrome kattintja össze a workflow-kat és a leveleket „építőkártyák” alapján), **kód-sáv** (a foglaló app `sync-mailerlite` függvénye, átmenetileg kettős írással). |
 | **Autopilot-határ** | Claude **épít, de nem élesít**: minden workflow „inaktív/vázlat” állapotban készül, az aktiválást és az első éles küldést ember hagyja jóvá. |
-| **Időterv** | Előkészítés dec. 10–18. → 1. hullám építése dec. 21–23. → ünnepi befagyasztás → app-átállítás és import jan. 5–16. → 2–3. hullám jan. 19–30. → AC kifuttatása és lemondása február–március. |
+| **Időterv** | Előkészítés dec. 10–18. → 1. hullám építése dec. 21–23. → ünnepi befagyasztás → mindhárom hullám építése és tesztje (inaktív), app-kód kész jan. 5–23. → **DNS a végén**, utána élesítés jan. 26-tól → AC kifuttatása és lemondása február–március. |
 
 ---
 
@@ -288,7 +288,7 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 | # | Mit | Ki | Határidő |
 |---|---|---|---|
 | D1 | MailerLite csomag kiválasztása (névjegyszám a szűrés után; **egyedi HTML-szerkesztő** és több feladó kell-e) | Te | dec. 12. |
-| D2 | Feladó domain(ek) és DNS-hozzáférés (SPF, DKIM, DMARC) – szemészet és plasztika külön feladónéven | Te + domain-kezelő | dec. 15. |
+| D2 | Feladó domain(ek) és DNS-hozzáférés (SPF, DKIM, DMARC) – szemészet és plasztika külön feladónéven. **Döntés: a DNS-t csak a végén, az élesítés előtt állítjuk** (F4b). | Te + domain-kezelő | az élesítés előtti hét |
 | D3 | A 9, 5, 75 sz. („EZT HASZNÁLJUK”, „Ne kapcsold ki!”) inaktív automatizmusok sorsa | Te / marketing | dec. 12. |
 | D4 | Lencsés remarketing (59) tartalma – a lézeres levelek másolatai, új szöveg kell-e | marketing | jan. 9. |
 | D5 | Inaktív névjegyek: import / újra-engedélyezés / elhagyás | Te | dec. 18. |
@@ -307,7 +307,8 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 - [ ] MailerLite fiók: DPA, csomag (D1), fiók-jóváhagyás (az ML új fiókot az első küldés előtt átvizsgál).
 
 ### F1 – MailerLite alapok · dec. 14–18.
-- [ ] Domain-hitelesítés (D2), feladók, alapértelmezett lábléc (cím, leiratkozás), márkasablon.
+- [ ] Feladók rögzítése (DNS nélkül), alapértelmezett lábléc (cím, leiratkozás), márkasablon. A domain-hitelesítés **nem** itt van, hanem az F4b-ben.
+- [ ] A MailerLite által kért DNS-rekordok **kiolvasása és leírása** (`docs/mailerlite/dns-rekordok.md`), de beállítás nélkül – így a végén csak be kell írni őket.
 - [ ] Csoportok (5.1) és mezők (5.2) létrehozása API-val; ID-k rögzítése `docs/mailerlite/azonositok.md`-ben.
 - [ ] Webhookok: leiratkozás, visszapattanás → app/Hub.
 - [ ] Levelek konvertálása (merge tagek, linkek), építőkártyák W01–W05 elkészítése és átnézése.
@@ -315,21 +316,30 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 ### F2 – 1. hullám építése (inaktív) · dec. 21–23.
 - [ ] Chrome: W01, W02, W03, W04, W05 felépítése a kártyák alapján (inaktív).
 - [ ] API-visszaolvasás és összevetés a kártyákkal.
-- [ ] Tesztlevelek a `rendszer_teszt` csoportnak, minden ágra (5 kvíz-eredmény, 4 foglalási állapot).
+- [ ] Tesztlevelek a `rendszer_teszt` csoportnak, minden ágra (5 kvíz-eredmény, 4 foglalási állapot) – amíg nincs DNS, ezek a MailerLite saját/ideiglenes feladójával mennek, ezért a **kézbesíthetőséget** (spam-mappa) itt még nem mérjük, csak a tartalmat és a logikát.
 
 **Ünnepi befagyasztás dec. 24. – jan. 4.: éles változtatás nincs.**
 
-### F3 – App-átállítás és 1. hullám élesítése · jan. 5–16.
-- [ ] Lovable: `sync-mailerlite` + kapcsoló + tesztek (7. fejezet); `email_provider = both`.
-- [ ] 2–3 napos kettős írás, egyezés-ellenőrzés: minden új lead AC-ben **és** ML-ben is a jó csoportban van.
-- [ ] Névjegy-import (8. fejezet), előbb teszt, aztán teljes.
-- [ ] **Élesítés:** W01–W05 aktiválása (ember), `email_provider = ml`. Az érintett AC-automatizmusokba ettől kezdve nem lép be új névjegy.
-- [ ] Első hét napi figyelés: kézbesítés, megnyitás, visszapattanás, panasz, hiányzó csoport.
+### F3 – App-kód és import előkészítése (még nem élesítünk) · jan. 5–16.
+- [ ] Lovable: `sync-mailerlite` + kapcsoló + tesztek (7. fejezet); a kapcsoló marad `ac`.
+- [ ] Kettős írás **csak tesztcímekkel** (`rendszer_teszt`): ellenőrizzük, hogy a jó csoportba és mezőkkel kerülnek.
+- [ ] Névjegy-import előkészítése: szűrt CSV kész, 20 fős próbaimport; a teljes import **az élesítés napján** fut, hogy a névjegyadatok frissek legyenek.
 
-### F4 – 2. és 3. hullám · jan. 19–30.
+### F4 – 2. és 3. hullám építése (inaktív) · jan. 12–23.
 - [ ] Kártyák és Chrome-építés: W06–W08 (műtét utáni, tájékoztató), majd W09–W12 (remarketing, plasztika).
-- [ ] D4 és D8 döntések szerint a tartalmak.
-- [ ] Élesítés hullámonként, ugyanazzal a teszt → aktiválás menettel.
+- [ ] D4 és D8 döntések szerint a tartalmak; tesztlevelek minden ágra.
+- [ ] Ezzel **minden workflow kész és tesztelt, de inaktív**.
+
+### F4b – DNS és élesítés · jan. 26-tól (a DNS-beállítás napjától számítva)
+1. [ ] **DNS beállítása** a `dns-rekordok.md` alapján. Figyelem:
+   - **SPF-ből csak egy rekord lehet**: a MailerLite `include:`-ját a meglévő (ActiveCampaign) SPF-rekordba kell beírni, nem új rekordot létrehozni;
+   - a MailerLite DKIM-je külön kulcsnéven fut, az ActiveCampaign DKIM-jét **nem töröljük** (az AC a kifuttatásig még küld);
+   - a DMARC-rekord marad.
+2. [ ] Domain-hitelesítés ellenőrzése a MailerLite-ban (terjedés néhány óra – 1–2 nap), majd **a feladók átállítása a saját domainre minden workflow-ban** (Chrome-os Claude, kb. 1 óra).
+3. [ ] Végső tesztlevél minden workflow-ból már a saját domainről (spam-mappa, DKIM „pass” a levélfejlécben).
+4. [ ] Teljes névjegy-import.
+5. [ ] **Élesítés hullámonként, fokozatos volumennel**: 1. nap W01–W05 (új leadek) + `email_provider = ml`; 3–5. nap W06–W08; 2. hét W09–W12 és az első hírlevél.
+6. [ ] Első két hét napi figyelés: kézbesítés, megnyitás, visszapattanás, panasz, hiányzó csoport.
 
 ### F5 – Hub és lezárás · feb. 2. – márc.
 - [ ] `ingest-mailerlite`, szolgáltató-független lead-életút nézet, riasztások ML-re.
@@ -352,7 +362,8 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 | Kockázat | Hatás | Kezelés |
 |---|---|---|
 | Az AC-automatizmus logikája (wait until, goal) nem képezhető le 1:1 | eltérő levélütemezés | kártyán egyedi megoldás + jóváhagyás; egyszerűsítés, ahol lehet |
-| ML fiók-jóváhagyás késik / új domain hírneve alacsony | levelek spambe kerülnek | DNS korán; az import után fokozatos küldési volumen; csak aktív névjegyek |
+| ML fiók-jóváhagyás késik / új domain hírneve alacsony | levelek spambe kerülnek; az élesítés csúszik | a DNS a végén van, ezért az élesítés a DNS-terjedésre vár: a rekordokat előre kiolvassuk, a fiók-jóváhagyást korán kérjük; élesítés után fokozatos volumen, csak aktív névjegyek |
+| A DNS-átállításkor elrontjuk az AC küldését (második SPF-rekord, törölt DKIM) | az AC-ben kifutó sorozatok spambe mennek | egy SPF-rekord bővítése, AC DKIM marad – F4b 1. pont |
 | Egyedi HTML-szerkesztő nincs a csomagban | sokkal lassabb újraépítés | D1-ben dönteni |
 | Egészségügyi adat kerül az ML-be | jogi kockázat | 4. fejezet szabályai, import előtti szűrőlista, D6 |
 | Plasztikai lead szemészeti csoportba kerül | adatvédelmi és márka-kockázat | `routing.ts` szabály és tesztje átkerül a `sync-mailerlite`-ba |
