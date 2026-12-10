@@ -89,6 +89,25 @@ A Hub AC-adatai **2026-10-28 óta nem frissülnek** (minden automatizmusnál 0 b
 
 Jelölés: **Á** = átvisszük, **Ö** = összevonva visszük át, **A** = archiváljuk (nem építjük újra, a levelek HTML-jét mentjük), **?** = döntés kell.
 
+### 3.0 Valós forgalom – friss AC-adat (2026-12-10)
+
+Az „aktív” státusz nem jelenti, hogy az automatizmusba még bárki belép. Az AC API szerint az elmúlt 3 hónapban (szept. 10. – dec. 10.) **csak 6 automatizmusba lépett be bárki**:
+
+| AC ID | Név | Utolsó belépés | Belépők 3 hó alatt | Új hullámbesorolás |
+|---|---|---|---|---|
+| 95 | Lassjol-Új-Páciens-Flow | 2026-12-10 | **3 297** | **1. hullám – első** |
+| 105 | Online időpontfoglalás | 2026-12-10 | 835 | **1. hullám** |
+| 103 | Szemészeti tájékoztató | 2026-12-10 | 75 | **1. hullám** |
+| 98 | St James-Plasztika-Flow | 2026-10-25 | 159 | 1. hullám (plasztika) |
+| 102 | Plasztika-Referenciák feliratkozó flow | 2026-12-06 | 39 | 1. hullám (plasztika) |
+| 92 | Automation for reading "Mellplasztika" | 2026-11-25 | 12 | levél nélküli – ML-ben csoport/űrlap kérdése |
+
+Alvó automatizmusok (utolsó belépés): 97 (2026-03), **72 kvíz-visszajelző (2025-10-04)**, 88 (2025-10), Sikeres műtét-sorozatok (2024-09 – 2025-06), 83 (2024-08), 10 lézeres remarketing (2023-04), 59 és 91 (soha). Ezeket **nem kell az átálláshoz megépíteni**; ha újra kellenek, a 2. hullámban, tudatos döntéssel.
+
+**Fontos:** a 72-es (kvíz-visszajelző) levelei egészségügyi adatok szerint ágaznak el (várandósság, tompalátás, dioptria, életkor). Ha valaha újraépítjük, csak a kvíz-eredmény mezőre (`kviz_eredmeny`) épülhet, egészségügyi címkékre nem.
+
+A teljes folyamatleírás: `docs/mailerlite/ac-folyamatok.md`.
+
 ### 3.1 Aktív automatizmusok (AC státusz = 1)
 
 | # | AC ID | Név | Tagok | Lépés | Levél | Döntés | Hullám | ML-workflow |
