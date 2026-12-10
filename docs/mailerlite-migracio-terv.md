@@ -160,6 +160,9 @@ Nem építjük újra, de a leveleiket HTML-ben elmentjük (`docs/mailerlite/arch
 
 ---
 
+### Kvízválaszok (döntés 2026-12-10)
+A megrendelő döntése: a kvízválaszok (korcsoport, tompalátás, távoli/közeli dioptria, szemüveghasználat, várandósság) átkerülnek a MailerLite `kviz_*` mezőibe. Ez egészségügyi adat (GDPR 9. cikk). Feltételek élesítés előtt: (1) a kvíz jelenlegi jelölőnégyzete csak „Elfogadom az adatkezelési tájékoztatóban foglaltakat” – a tájékoztatónak kifejezetten tartalmaznia kell, hogy a válaszokat e-mail-tájékoztatás személyre szabására a MailerLite-ban kezeljük, (2) aláírt MailerLite DPA, (3) a mezők csak automatizmus-feltételhez és szegmentáláshoz használhatók, levél szövegébe nem kerülnek.
+
 ## 5. MailerLite célszerkezet
 
 ### 5.1 Csoportok
@@ -334,7 +337,7 @@ Javaslat (2026-12-10): a foglalás-visszaigazolást és az időpont előtti eml�
 | D6 | Kvíz-eredmény (kezelés-érdeklődés) átvitele – jogi jóváhagyás | jogi / DPO | dec. 18. |
 | D7 | AC előfizetés megújulási dátuma (meddig fut párhuzamosan) | Te | dec. 12. |
 | D8 | Plasztikai ág: kap-e saját ML-csoportokat most (ma az app nem küldi, mert nincs AC-lista beállítva) | Te | jan. 9. |
-| D9 | **Mi tölti még az AC-listákat a foglaló appon kívül?** A 26 (Szemészeti tájékoztató), 25 (Plasztika referencia), 20 (saintjameshungary.hu leadek), 34 (plasztika/esztétika foglalók), nyereményjáték-listák. Az AC-ben csak 3 használaton kívüli űrlap van, tehát weboldal-űrlap/bővítmény/Zapier küldi őket – ezeket is át kell kötni a MailerLite-ra. | Te / webes kolléga | élesítés előtt |
+| D9 | **Mi tölti még az AC-listákat a foglaló appon kívül?** A 26 (Szemészeti tájékoztató), 25 (Plasztika referencia), 20 (saintjameshungary.hu leadek), 34 (plasztika/esztétika foglalók), nyereményjáték-listák. Az AC-ben csak 3 használaton kívüli űrlap van, tehát weboldal-űrlap/bővítmény/Zapier küldi őket – ezeket is át kell kötni a MailerLite-ra. | Te / webes kolléga | élesítés előtt | **Állapot (2026-12-10):** a megrendelő szerint az űrlapokat a foglaló app (saintjamesalkalamssagi.lovable.app) kezeli. A foglaló app kódja és beállításai alapján azonban az app csak a 19, 31 és 18 listába ír; a 26, 25, 20, 34 listát (W08, W11, W12 belépői) nem az app tölti, és Tally-hivatkozás sincs a kódban. Ha ezek az űrlapok az appba kerülnek, a `sync-mailerlite`-ot ki kell egészíteni a tájékoztató- és plasztika-csoportokkal.
 
 ---
 

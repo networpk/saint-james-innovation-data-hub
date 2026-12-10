@@ -20,6 +20,12 @@ Létrehozva API-val 2026-12-10-én. A fiók előtte üres volt (0 csoport, 0 aut
 | uzletag | Uzletag | text | 2952768 |
 | ac_contact_id | AC contact ID | number | 2952769 |
 | nem | Nem | text | 2953230 |
+| kviz_korcsoport | Kviz korcsoport | text | 2953606 |
+| kviz_tompalatas | Kviz tompalatas | text | 2953604 |
+| kviz_tavoli_dioptria | Kviz tavoli dioptria | text | 2953607 |
+| kviz_kozeli_dioptria | Kviz kozeli dioptria | text | 2953605 |
+| kviz_szemuveg_hasznalat | Kviz szemuveg hasznalat | text | 2953608 |
+| kviz_varandos | Kviz varandos | text | 2953609 |
 
 Beépített: name, last_name, phone (+ city, company, country, state, z_i_p).
 
