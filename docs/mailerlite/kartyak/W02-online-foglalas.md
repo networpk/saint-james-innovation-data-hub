@@ -4,6 +4,8 @@
 
 Forgalom: 3 hónap alatt **835 belépő**.
 
+> **Átmeneti megoldás.** Döntés (2026-12-10): hosszabb távon a visszaigazolást és az emlékeztetőt a **foglaló app** küldi (tranzakciós levél), a foglaló app új domainre költözése után. Addig ez a két MailerLite-workflow viszi. Részletek: `docs/mailerlite-migracio-terv.md`, 7.1.
+
 Az AC-ben ez **egy** automatizmus: foglalás → azonnal visszaigazolás → várakozás az időpont dátumáig (1 nappal előtte) → emlékeztető. A MailerLite-ban a „várakozás egy dátummező szerint” lépés nincs, ezért **két workflow-ra** bontjuk: W02a (visszaigazolás) és W02b (dátum alapú emlékeztető).
 
 ## W02a – Visszaigazolás

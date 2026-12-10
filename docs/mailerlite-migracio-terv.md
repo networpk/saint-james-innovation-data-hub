@@ -285,6 +285,26 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 4. Admin felület: *ActiveCampaign integráció* fül mellé *MailerLite integráció* (API-kulcs **titokként**, nem a táblában nyíltan; csoport- és mező-ID-k).
 5. A Hub `ac_sync_gap` riasztásának ML-megfelelője (7. fejezet / Hub).
 
+### 7.1 Később: foglalási levelek a foglaló appból (tranzakciós levelek)
+
+Javaslat (2026-12-10): a foglalás-visszaigazolást és az időpont előtti emlékeztetőt hosszabb távon **a foglaló app küldje**, ne a MailerLite. Átmenetileg a W02a/W02b MailerLite-workflow viszi, az app új domainre költözése után váltunk.
+
+**Miért jobb így**
+- Az app ismeri a pontos **dátumot és órát**, az orvost, a kezelést, és a Dokirex-előjegyzés azonosítóját – a MailerLite csak a dátumot kapja.
+- **Lemondás / áthelyezés** esetén az app azonnal tud módosító vagy lemondó levelet küldeni, és az emlékeztetőt a valós időpontra küldi (a MailerLite-ban ehhez minden változást szinkronizálni kellene).
+- **Leiratkozás nem blokkolja:** aki a marketingről leiratkozik, a saját időpontjáról továbbra is kap értesítést (a foglalás teljesítéséhez szükséges levél, nem marketing). A MailerLite-ban a leiratkozott feliratkozó ezt sem kapná meg.
+- A marketing (MailerLite) és a páciens-kommunikáció (app) jól elkülönül – adatvédelmi szempontból is tisztább.
+
+**Mi kell hozzá (ma egyik sincs meg az appban – nincs levélküldés és nincs ütemezett feladat)**
+1. Tranzakciós levélküldő szolgáltatás (pl. MailerSend – a MailerLite testvérterméke –, Resend vagy Postmark) + API-kulcs titokként.
+2. **Domain-hitelesítés** (SPF/DKIM) az új küldő domainre – ez a DNS-lépés ide is bekerül, az app domain-költözésével együtt.
+3. Edge Function: `send-booking-email` (visszaigazolás a `complete` után, lemondás/áthelyezés esetén módosító levél).
+4. Ütemezett feladat (pg_cron, óránként): a holnapi időpontokra emlékeztető, egyszer küldve (`reminder_sent_at` oszlop a dupla küldés ellen).
+5. Levélsablonok: a W02a/W02b HTML-je az alap (`docs/mailerlite/levelek/W02a-1.html`, `W02b-1.html`), a PDF-ek a saját tárhelyre.
+6. Napló és hibakezelés (kézbesítési hiba → admin felületen látszik).
+
+**Átállás:** az app-küldés élesítésének napján a W02a/W02b MailerLite-workflow-kat kikapcsoljuk – a kettő egyszerre soha ne fusson (dupla levél).
+
 ### Data Hub
 - Új betöltő: `ingest-mailerlite` (csoportok, workflow-k, workflow-aktivitás, kampány-statisztika) → `dim_ml_*`, `fact_ml_*` táblák az AC-réteg mintájára, e-mail helyett hash-sel.
 - A lead-életút nézetek (`lead_journey_ac` stb.) kapnak egy szolgáltató-független változatot (`lead_journey_email`), hogy a dashboard átálláskor ne törjön.
