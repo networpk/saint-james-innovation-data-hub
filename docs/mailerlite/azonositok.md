@@ -19,6 +19,7 @@ Létrehozva API-val 2026-12-10-én. A fiók előtte üres volt (0 csoport, 0 aut
 | landing_oldal | Landing oldal | text | 2952766 |
 | uzletag | Uzletag | text | 2952768 |
 | ac_contact_id | AC contact ID | number | 2952769 |
+| nem | Nem | text | 2953230 |
 
 Beépített: name, last_name, phone (+ city, company, country, state, z_i_p).
 
@@ -48,4 +49,5 @@ Beépített: name, last_name, phone (+ city, company, country, state, z_i_p).
 | pla_allapot_felbehagyott | 206487208270497170 |
 | pla_flow_nurture | 206487208723481748 |
 | pla_referenciak | 206487208765425406 |
+| pla_lista_weboldal | 206489305852413569 |
 | rendszer_teszt | 206487208744453497 |
