@@ -14,34 +14,34 @@ Forgalom: az elmúlt 3 hónapban **3 297 belépő** – ez a legfontosabb workfl
 
 ## Lépések
 1. **Action → Add to group:** `szem_flow_uj_paciens`
-2. **Email 1** – tárgy: `Egy lépéssel közelebb az élesebb látáshoz` · előnézet: `Modern klinika, szakértő csapat, éles látás.` · HTML: `levelek/W03-1.html`
+2. **Email 1** – tárgy: `Egy lépéssel közelebb az élesebb látáshoz` · előnézet: `Modern klinika, szakértő csapat, éles látás.` · blokkterv: `blokkok/W03-1.md`
 3. **Delay:** 2 nap
-4. **Email 2** – tárgy: `5 tény, ami segíthet, hogy visszanyerd látásod` · előnézet: `Biztonság, szakértelem és prémium környezet.` · HTML: `levelek/W03-2.html`
+4. **Email 2** – tárgy: `5 tény, ami segíthet, hogy visszanyerd látásod` · előnézet: `Biztonság, szakértelem és prémium környezet.` · blokkterv: `blokkok/W03-2.md`
 5. **Delay:** 2 nap
-6. **Email 3** – tárgy: `Következő lépés: személyes alkalmassági vizsgálat` · előnézet: (üres) · HTML: `levelek/W03-3.html`
+6. **Email 3** – tárgy: `Következő lépés: személyes alkalmassági vizsgálat` · előnézet: (üres) · blokkterv: `blokkok/W03-3.md`
 7. **Delay:** 1 nap  ⚠️ *AC-ben „várakozás feltételig” – lásd Eltérések 1.*
 8. **Condition:** feliratkozó **tagja-e** a `szem_allapot_idopont_foglalva` csoportnak?
    - **IGEN** → vége (foglalt, nem kell emlékeztető)
    - **NEM** →
-     9. **Email 4** – tárgy: `Ne maradj le – nézzük át együtt a lehetőségeidet.` · HTML: `levelek/W03-4.html`
+     9. **Email 4** – tárgy: `Ne maradj le – nézzük át együtt a lehetőségeidet.` · blokkterv: `blokkok/W03-4.md`
      10. **Delay:** 7 nap
      11. **Condition:** tagja-e a `szem_allapot_idopont_foglalva` csoportnak?
          - **IGEN** → vége
          - **NEM** →
-           12. **Email 5** – tárgy: `Ne maradj le – nézzük át együtt a lehetőségeidet.` · HTML: `levelek/W03-5.html`
+           12. **Email 5** – tárgy: `Ne maradj le – nézzük át együtt a lehetőségeidet.` · blokkterv: `blokkok/W03-5.md`
            13. **Delay:** 7 nap
            14. vége ⚠️ *AC-ben itt leiratkoztatás van – lásd Eltérések 2.*
 
 ## Levelek
-| # | Tárgy | Előnézet | HTML | AC message |
+| # | Tárgy | Előnézet | Blokkterv | AC message |
 |---|---|---|---|---|
-| 1 | Egy lépéssel közelebb az élesebb látáshoz | Modern klinika, szakértő csapat, éles látás. | levelek/W03-1.html | 323 |
-| 2 | 5 tény, ami segíthet, hogy visszanyerd látásod | Biztonság, szakértelem és prémium környezet. | levelek/W03-2.html | 324 |
-| 3 | Következő lépés: személyes alkalmassági vizsgálat | – | levelek/W03-3.html | 325 |
-| 4 | Ne maradj le – nézzük át együtt a lehetőségeidet. | – | levelek/W03-4.html | 326 |
-| 5 | Ne maradj le – nézzük át együtt a lehetőségeidet. | – | levelek/W03-5.html | 327 |
+| 1 | Egy lépéssel közelebb az élesebb látáshoz | Modern klinika, szakértő csapat, éles látás. | blokkok/W03-1.md | 323 |
+| 2 | 5 tény, ami segíthet, hogy visszanyerd látásod | Biztonság, szakértelem és prémium környezet. | blokkok/W03-2.md | 324 |
+| 3 | Következő lépés: személyes alkalmassági vizsgálat | – | blokkok/W03-3.md | 325 |
+| 4 | Ne maradj le – nézzük át együtt a lehetőségeidet. | – | blokkok/W03-4.md | 326 |
+| 5 | Ne maradj le – nézzük át együtt a lehetőségeidet. | – | blokkok/W03-5.md | 327 |
 
-A HTML-ekben elvégzett cserék: `%EMAIL%` → `{$email}`, `%UNSUBSCRIBELINK%` → `{$unsubscribe}`, `%SENDER-INFO-SINGLELINE%` → a klinika címe szövegesen, az AC betűtípus-stíluslap hivatkozása törölve. Linkek (időpontfoglaló, lassjol.hu, saintjameshungary.hu, Facebook, Instagram) változatlanok.
+A forrás-HTML-ekben (`levelek/`, csak referencia) elvégzett cserék: `%EMAIL%` → `{$email}`, `%UNSUBSCRIBELINK%` → `{$unsubscribe}`, `%SENDER-INFO-SINGLELINE%` → a klinika címe szövegesen, az AC betűtípus-stíluslap hivatkozása törölve. Linkek (időpontfoglaló, lassjol.hu, saintjameshungary.hu, Facebook, Instagram) változatlanok.
 
 ## Eltérések az AC-től – döntés kell (⚠️)
 1. **„Várakozás feltételig” (AC blokk 1483):** az AC az 3. levél után egy szegmens teljesüléséig vár, a szegmens tartalmát az API nem adja ki. Javaslat: fix **1 nap** várakozás, utána a foglalás-ellenőrzés.
@@ -52,7 +52,7 @@ A HTML-ekben elvégzett cserék: `%EMAIL%` → `{$email}`, `%UNSUBSCRIBELINK%` �
 
 ## Chrome-os építés – prompt
 > [Szabályok: ne aktiválj workflow-t, ne küldj levelet, ne importálj és ne törölj feliratkozót, ne változtass fiók-, számlázási vagy domain-beállítást. Ha egy lépés nem egyezik a leírással, állj meg és írd le az eltérést.]
-> A MailerLite-ban hozz létre egy új workflow-t (Automations → Create workflow → from scratch) a mellékelt W03 kártya szerint: név, trigger, majd a 14 lépés sorrendben. Minden e-mail lépésnél: tárgy és előnézeti szöveg a kártyából; tartalomnak válaszd a **custom HTML** szerkesztőt, és illeszd be a megadott HTML-fájl teljes tartalmát. Ha custom HTML szerkesztő nem érhető el, állj meg és jelezd. Mentsd a workflow-t, de **ne kapcsold be**. A végén írd ki a workflow URL-jét, és készíts képernyőképet a teljes folyamatról.
+> A MailerLite-ban hozz létre egy új workflow-t (Automations → Create workflow → from scratch) a mellékelt W03 kártya szerint: név, trigger, majd a 14 lépés sorrendben. Minden e-mail lépésnél: tárgy és előnézeti szöveg a kártyából; a levél tartalmát a **drag & drop szerkesztőben**, a „Saint James alap” sablonból indulva, a megadott blokkterv szerint blokkonként építsd fel (`blokkok/_epites.md` szerint); custom HTML-t ne használj. Mentsd a workflow-t, de **ne kapcsold be**. A végén írd ki a workflow URL-jét, és készíts képernyőképet a teljes folyamatról.
 
 ## Ellenőrzés (API)
 - Workflow létezik, neve `W03 Új páciens nurture`, állapota inaktív

@@ -14,7 +14,7 @@ A böngésző-sáv a saját gépeden fut (Claude in Chrome bővítmény). Az ép
 > Szabályok: ne aktiválj workflow-t, ne küldj kampányt vagy tesztlevelet, ne importálj és ne törölj feliratkozót, ne változtass fiók-, számlázási vagy domain-beállítást, az ActiveCampaignben semmit ne módosíts (csak olvasd). Ha egy lépés nem egyezik a leírással, állj meg és írd le az eltérést.
 
 ## 3. 1. feladat – MailerLite fiókfelmérés (csak olvasás, ~10 perc)
-> [Szabályok fent] Nyisd meg a MailerLite-ot. Írd le: (1) a csomag nevét és a feliratkozói limitet (Settings → Billing, csak olvasd), (2) a fiók jóvá van-e hagyva / van-e figyelmeztetés küldési korlátozásról, (3) hitelesített feladó e-mail címek és domainek listáját, (4) meglévő csoportokat és egyedi mezőket, (5) új automatizmusnál egy levél létrehozásakor milyen szerkesztők választhatók (drag & drop, rich text, **custom HTML**) – a próbát ne mentsd, lépj ki mentés nélkül. Az eredményt táblázatban add vissza.
+> [Szabályok fent] Nyisd meg a MailerLite-ot. Írd le: (1) a csomag nevét és a feliratkozói limitet (Settings → Billing, csak olvasd), (2) a fiók jóvá van-e hagyva / van-e figyelmeztetés küldési korlátozásról, (3) hitelesített feladó e-mail címek és domainek listáját, (4) meglévő csoportokat és egyedi mezőket, (5) új automatizmusnál egy levél létrehozásakor milyen szerkesztők választhatók (drag & drop, rich text, custom HTML), és a drag & drop szerkesztőben milyen blokktípusok vannak (szöveg, kép, gomb, közösségi ikonok, elválasztó, lábléc) – a próbát ne mentsd, lépj ki mentés nélkül. Az eredményt táblázatban add vissza.
 
 ## 4. 2. feladat – ActiveCampaign automatizmus-szerkezet kiolvasása (csak olvasás)
 Akkor kell, ha az ActiveCampaign API-kapcsolat nem jön létre; egyébként a szerkezetet API-val olvasom ki.

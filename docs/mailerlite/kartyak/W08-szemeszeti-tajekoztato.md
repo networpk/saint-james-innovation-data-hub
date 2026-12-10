@@ -12,7 +12,7 @@ Forgalom: 3 hónap alatt **75 belépő**.
 - **Feladó:** `Saint James Látásjavító, Esztétikai és Plasztikai Központ` · `recepcio@stjameshospital.hu`
 
 ## Lépések
-1. **Email** – tárgy: `Szemészeti tájékoztató` · előnézet: `Köszönjük a feliratkozást!` · HTML: `levelek/W08-1.html`
+1. **Email** – tárgy: `Szemészeti tájékoztató` · előnézet: `Köszönjük a feliratkozást!` · blokkterv: `blokkok/W08-1.md`
 
 ## Eltérések / teendők (⚠️)
 1. **Ki tölti a 26-os listát?** A foglaló app nem, és az AC-űrlapok sem (az AC-ben csak 3, használaton kívüli űrlap van). Valószínűleg a lassjol.hu egy űrlapja vagy bővítménye küldi az AC-be. **Ezt a forrást át kell állítani a MailerLite-ra** (`szem_lista_tajekoztato` csoport), különben a W08 soha nem indul. Kérdés: mi az az űrlap a lassjol.hu-n?
@@ -20,4 +20,4 @@ Forgalom: 3 hónap alatt **75 belépő**.
 
 ## Chrome-os építés – prompt
 > [Szabályok: ne aktiválj workflow-t, ne küldj levelet, ne importálj és ne törölj feliratkozót, ne változtass fiók-, számlázási vagy domain-beállítást. Ha egy lépés nem egyezik a leírással, állj meg és írd le az eltérést.]
-> A MailerLite-ban hozz létre egy új workflow-t a mellékelt W08 kártya szerint: név, trigger, egy e-mail lépés (custom HTML, a megadott fájl teljes tartalma). Mentsd, de **ne kapcsold be**. A végén írd ki a workflow URL-jét.
+> A MailerLite-ban hozz létre egy új workflow-t a mellékelt W08 kártya szerint: név, trigger, egy e-mail lépés (a levél tartalmát a **drag & drop szerkesztőben**, a „Saint James alap” sablonból indulva, a megadott blokkterv szerint blokkonként építsd fel (`blokkok/_epites.md` szerint); custom HTML-t ne használj). Mentsd, de **ne kapcsold be**. A végén írd ki a workflow URL-jét.

@@ -17,7 +17,7 @@ Az AC-ben ez **egy** automatizmus: foglalás → azonnal visszaigazolás → vá
 - **Feladó:** `Saint James Látásjavító, Esztétikai és Plasztikai Központ` · `recepcio@stjameshospital.hu`
 
 Lépések:
-1. **Email** – tárgy: `Online foglalás visszaigazoló email 📅` · előnézet: `Tájékoztató` · HTML: `levelek/W02a-1.html`
+1. **Email** – tárgy: `Online foglalás visszaigazoló email 📅` · előnézet: `Tájékoztató` · blokkterv: `blokkok/W02a-1.md`
 
 ## W02b – Emlékeztető 1 nappal az időpont előtt
 - **Név:** `W02b Foglalás előtti emlékeztető`
@@ -26,13 +26,13 @@ Lépések:
 - **Feladó:** mint fent
 
 Lépések:
-1. **Email** – tárgy: `Emlékeztető: holnap várjuk szemészeti vizsgálatra 📅` · előnézet: `Időpont, helyszín és parkolási információk egy helyen.` · HTML: `levelek/W02b-1.html`
+1. **Email** – tárgy: `Emlékeztető: holnap várjuk szemészeti vizsgálatra 📅` · előnézet: `Időpont, helyszín és parkolási információk egy helyen.` · blokkterv: `blokkok/W02b-1.md`
 
 ## Levelek
-| Workflow | Tárgy | Előnézet | HTML | AC message |
+| Workflow | Tárgy | Előnézet | Blokkterv | AC message |
 |---|---|---|---|---|
-| W02a | Online foglalás visszaigazoló email 📅 | Tájékoztató | levelek/W02a-1.html | 447 |
-| W02b | Emlékeztető: holnap várjuk szemészeti vizsgálatra 📅 | Időpont, helyszín és parkolási információk egy helyen. | levelek/W02b-1.html | 448 |
+| W02a | Online foglalás visszaigazoló email 📅 | Tájékoztató | blokkok/W02a-1.md | 447 |
+| W02b | Emlékeztető: holnap várjuk szemészeti vizsgálatra 📅 | Időpont, helyszín és parkolási információk egy helyen. | blokkok/W02b-1.md | 448 |
 
 Cserék: `%FOGLALT_IDPONT_DTUMA%` → `{$idopont_datum}`, `%EMAIL%` → `{$email}`, `%UNSUBSCRIBELINK%` → `{$unsubscribe}`, cím szövegesen, AC-betűtípusok → Google Fonts.
 
@@ -44,7 +44,7 @@ Cserék: `%FOGLALT_IDPONT_DTUMA%` → `{$idopont_datum}`, `%EMAIL%` → `{$email
 
 ## Chrome-os építés – prompt
 > [Szabályok: ne aktiválj workflow-t, ne küldj levelet, ne importálj és ne törölj feliratkozót, ne változtass fiók-, számlázási vagy domain-beállítást. Ha egy lépés nem egyezik a leírással, állj meg és írd le az eltérést.]
-> A MailerLite-ban hozz létre két új workflow-t a mellékelt W02 kártya szerint (W02a és W02b): név, trigger, beállítások, és az egy-egy e-mail lépés. Tartalomnak válaszd a **custom HTML** szerkesztőt, és illeszd be a megadott HTML-fájl teljes tartalmát. Ha egy trigger vagy beállítás nem érhető el úgy, ahogy a kártyán áll, állj meg és jelezd. Mentsd mindkettőt, de **ne kapcsold be**. A végén írd ki mindkét workflow URL-jét.
+> A MailerLite-ban hozz létre két új workflow-t a mellékelt W02 kártya szerint (W02a és W02b): név, trigger, beállítások, és az egy-egy e-mail lépés. A levél tartalmát a **drag & drop szerkesztőben**, a „Saint James alap” sablonból indulva, a megadott blokkterv szerint blokkonként építsd fel (`blokkok/_epites.md` szerint); custom HTML-t ne használj. Ha egy trigger vagy beállítás nem érhető el úgy, ahogy a kártyán áll, állj meg és jelezd. Mentsd mindkettőt, de **ne kapcsold be**. A végén írd ki mindkét workflow URL-jét.
 
 ## Ellenőrzés (API)
 - Két inaktív workflow: `W02a Online foglalás visszaigazolás`, `W02b Foglalás előtti emlékeztető`
