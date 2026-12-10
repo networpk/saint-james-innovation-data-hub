@@ -291,7 +291,7 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 | D2 | Feladó domain(ek) és DNS-hozzáférés (SPF, DKIM, DMARC) – szemészet és plasztika külön feladónéven. **Döntés: a DNS-t csak a végén, az élesítés előtt állítjuk** (F4b). | Te + domain-kezelő | az élesítés előtti hét |
 | D3 | A 9, 5, 75 sz. („EZT HASZNÁLJUK”, „Ne kapcsold ki!”) inaktív automatizmusok sorsa | Te / marketing | dec. 12. |
 | D4 | Lencsés remarketing (59) tartalma – a lézeres levelek másolatai, új szöveg kell-e | marketing | jan. 9. |
-| D5 | Inaktív névjegyek: import / újra-engedélyezés / elhagyás | Te | dec. 18. |
+| D5 | ~~Inaktív névjegyek~~ **Eldöntve (2026-12-10): csak az aktívak mennek át** – nem leiratkozott, nem visszapattant, nem spam, **és** az utolsó 12 hónapban megnyitott/kattintott **vagy** az utolsó 12 hónapban került be / frissült. A 12 hónap állítható; a pontos szám az AC-exportból. | Te | ✅ |
 | D6 | Kvíz-eredmény (kezelés-érdeklődés) átvitele – jogi jóváhagyás | jogi / DPO | dec. 18. |
 | D7 | AC előfizetés megújulási dátuma (meddig fut párhuzamosan) | Te | dec. 12. |
 | D8 | Plasztikai ág: kap-e saját ML-csoportokat most (ma az app nem küldi, mert nincs AC-lista beállítva) | Te | jan. 9. |
@@ -309,7 +309,7 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 ### F1 – MailerLite alapok · dec. 14–18.
 - [ ] Feladók rögzítése (DNS nélkül), alapértelmezett lábléc (cím, leiratkozás), márkasablon. A domain-hitelesítés **nem** itt van, hanem az F4b-ben.
 - [ ] A MailerLite által kért DNS-rekordok **kiolvasása és leírása** (`docs/mailerlite/dns-rekordok.md`), de beállítás nélkül – így a végén csak be kell írni őket.
-- [ ] Csoportok (5.1) és mezők (5.2) létrehozása API-val; ID-k rögzítése `docs/mailerlite/azonositok.md`-ben.
+- [x] Csoportok (5.1, 23 db) és mezők (5.2, 14 db) létrehozása API-val (2026-12-10); ID-k: `docs/mailerlite/azonositok.md`.
 - [ ] Webhookok: leiratkozás, visszapattanás → app/Hub.
 - [ ] Levelek konvertálása (merge tagek, linkek), építőkártyák W01–W05 elkészítése és átnézése.
 
