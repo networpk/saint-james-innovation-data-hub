@@ -43,6 +43,7 @@ Beépített: name, last_name, phone (+ city, company, country, state, z_i_p).
 | szem_mutet_lezer_sikeres | 206487207865747178 |
 | szem_mutet_lencse_sikeres | 206487208280983009 |
 | szem_hirlevel | 206487208239040510 |
+| szem_lista_tajekoztato | 206488301118424166 |
 | pla_lista_foglalas | 206487208235894623 |
 | pla_allapot_felbehagyott | 206487208270497170 |
 | pla_flow_nurture | 206487208723481748 |

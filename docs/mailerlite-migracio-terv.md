@@ -314,6 +314,7 @@ Egy kártya = egy Chrome-futás. A futás után itt (API-sáv) visszaolvassuk a 
 | D6 | Kvíz-eredmény (kezelés-érdeklődés) átvitele – jogi jóváhagyás | jogi / DPO | dec. 18. |
 | D7 | AC előfizetés megújulási dátuma (meddig fut párhuzamosan) | Te | dec. 12. |
 | D8 | Plasztikai ág: kap-e saját ML-csoportokat most (ma az app nem küldi, mert nincs AC-lista beállítva) | Te | jan. 9. |
+| D9 | **Mi tölti még az AC-listákat a foglaló appon kívül?** A 26 (Szemészeti tájékoztató), 25 (Plasztika referencia), 20 (saintjameshungary.hu leadek), 34 (plasztika/esztétika foglalók), nyereményjáték-listák. Az AC-ben csak 3 használaton kívüli űrlap van, tehát weboldal-űrlap/bővítmény/Zapier küldi őket – ezeket is át kell kötni a MailerLite-ra. | Te / webes kolléga | élesítés előtt |
 
 ---
 
