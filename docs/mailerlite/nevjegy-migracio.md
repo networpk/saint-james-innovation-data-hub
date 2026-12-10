@@ -27,10 +27,10 @@ A 13 194 fő a MailerLite ingyenes/kis csomagjainak limitje fölött van: a csom
 | Website Leads - Saintjameshungary.hu | 406 | pla_lista_weboldal |
 | Website Online teszt kitöltők - Lassjol.hu | 148 | szem_lista_kviz |
 | Lezeres-szem-2025-09-01- | 138 | szem_erdeklodes_lezer |
-| Nyílt nap időpont nélküliek (2024-10, egyszeri import) | 109 | ❓ döntés: szem_flow_o_fog_jelentkezni vagy kimarad |
+| Nyílt nap időpont nélküliek (2024-10, egyszeri import) | 109 | kimarad (döntés 2026-12-10: régi, nem használható) |
 | Lássjól - Szemészeti tájékoztató feliratkozók | 58 | szem_lista_tajekoztato |
 | Saint James - Plasztika - Referencia portál feliratkozók | 55 | pla_referenciak |
-| Nem kért időpontot műtétre (2024-12, egyszeri import, lézer) | 28 | ❓ döntés: szem_erdeklodes_lezer vagy kimarad |
+| Nem kért időpontot műtétre (2024-12, egyszeri import, lézer) | 28 | kimarad (döntés 2026-12-10: régi, nem használható) |
 | Saint James – 45+ feliratkozók (2026-11-05, egyszeri import) | 13 | szem_erdeklodes_lencse + kviz_korcsoport = 44+ |
 | Website Leads - Saintjamesbotox.hu | 4 | kimarad (esztétika) |
 
