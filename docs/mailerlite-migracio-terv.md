@@ -296,7 +296,7 @@ Javaslat (2026-12-10): a foglalás-visszaigazolást és az időpont előtti eml�
 - A marketing (MailerLite) és a páciens-kommunikáció (app) jól elkülönül – adatvédelmi szempontból is tisztább.
 
 **Mi kell hozzá (ma egyik sincs meg az appban – nincs levélküldés és nincs ütemezett feladat)**
-1. Tranzakciós levélküldő szolgáltatás (pl. MailerSend – a MailerLite testvérterméke –, Resend vagy Postmark) + API-kulcs titokként.
+1. Tranzakciós levélküldő szolgáltatás: **Resend** (javasolt, 2026-12-10 – a Lovable-nek beépített Resend-integrációja van, Supabase Edge Functionből egyszerű; alternatíva: MailerSend) + API-kulcs titokként. Az időzített küldés felső határát és az EU-s adatrégiót a beállításkor ellenőrizni.
 2. **Domain-hitelesítés** (SPF/DKIM) az új küldő domainre – ez a DNS-lépés ide is bekerül, az app domain-költözésével együtt.
 3. Edge Function: `send-booking-email` (visszaigazolás a `complete` után, lemondás/áthelyezés esetén módosító levél).
 4. Ütemezett feladat (pg_cron, óránként): a holnapi időpontokra emlékeztető, egyszer küldve (`reminder_sent_at` oszlop a dupla küldés ellen).
