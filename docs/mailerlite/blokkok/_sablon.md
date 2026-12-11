@@ -1,5 +1,7 @@
 # Saint James alap – sablon (MailerLite drag & drop)
 
+> **Két változat kell (terv, D10):** „Saint James alap – szemészet” és „Saint James alap – plasztika”. A kettő csak a láblécben tér el: a szemészetiben a Saint James Eye Clinic Hungary Kft., a plasztikaiban az esztétikai cég neve és címe áll (a cégnevek a jogi jóváhagyás után kerülnek be; addig a lábléc a márkanevet mutatja). W02, W03, W08 → szemészeti; W11, W12 → plasztikai.
+
 Egyszer kell megépíteni (Templates → Create template → Drag & drop), utána minden levél ebből indul.
 
 ## Fejléc

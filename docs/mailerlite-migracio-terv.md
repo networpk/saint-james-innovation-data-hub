@@ -163,6 +163,16 @@ Nem építjük újra, de a leveleiket HTML-ben elmentjük (`docs/mailerlite/arch
 ### Egy fiók két üzletágra (döntés 2026-12-11)
 A szemészet és a plasztika ugyanabból a MailerLite-fiókból megy, ugyanazzal a feladóval (`Saint James Látásjavító, Esztétikai és Plasztikai Központ` · `recepcio@stjameshospital.hu`, ahogy az AC-ban is). Az üzletágat a csoportok (`szem_…` / `pla_…`) és az `uzletag` mező választja szét. Következmények: (1) a leiratkozás fiókszintű – aki egy plasztikai levélből leiratkozik, szemészeti levelet sem kap többé; ha ez nem kívánt, a leiratkozó oldalon témánkénti (csoport alapú) beállítás kell, ezt élesítés előtt a MailerLite-ban meg kell nézni; (2) a feliratkozói limitbe a két üzletág együtt számít; (3) a hírlevél-kampányokat mindig üzletág-csoportra kell célozni, sosem „minden feliratkozó”-ra.
 
+### Adatkezelő üzletáganként (nyitott, jogi jóváhagyás kell – D10)
+Helyzet (2026-12-11): a szemészetet a Saint James Eye Clinic Hungary Kft. üzemelteti (ÁSZF); a plasztikát egy külön esztétikai cég számlázza, de a szemészet munkatársai kezelik. Az AC-ban a lábléc 2025 közepéig „Saint James Hospital Hungary KFT.”, azóta „Saint James Vision & Aesthetic Center” volt – egyik sem a tényleges adatkezelő.
+Javasolt megoldás (jogásszal/adatvédelmi tisztviselővel jóváhagyatva):
+1. **Egy MailerLite-fiók**, a szerződő fél (és a MailerLite DPA aláírója) az Eye Kft.
+2. A két cég között **közös adatkezelői megállapodás (GDPR 26. cikk)**, vagy adatfeldolgozói szerződés (az Eye Kft. a plasztikai leadeket az esztétikai cég megbízásából kezeli).
+3. **Két lábléc-sablon:** „Saint James alap – szemészet” (Eye Kft. neve, címe) és „Saint James alap – plasztika” (az esztétikai cég neve, címe). A W11/W12 a plasztikai sablont használja.
+4. **Űrlapok:** a plasztikai űrlapok (foglaló app, referencia-feliratkozás) adatkezelési szövege az esztétikai céget nevezze meg adatkezelőként (vagy mindkettőt, ha közös adatkezelés).
+5. Az adatkezelési tájékoztatók (lassjol.hu, saintjameshungary.hu) írják le a MailerLite-ot mint adatfeldolgozót és a két cég viszonyát.
+Kell hozzá: az esztétikai cég pontos neve és címe.
+
 ### Kvízválaszok (döntés 2026-12-10)
 A megrendelő döntése: a kvízválaszok (korcsoport, tompalátás, távoli/közeli dioptria, szemüveghasználat, várandósság) átkerülnek a MailerLite `kviz_*` mezőibe. Ez egészségügyi adat (GDPR 9. cikk). Feltételek élesítés előtt: (1) a kvíz jelenlegi jelölőnégyzete csak „Elfogadom az adatkezelési tájékoztatóban foglaltakat” – a tájékoztatónak kifejezetten tartalmaznia kell, hogy a válaszokat e-mail-tájékoztatás személyre szabására a MailerLite-ban kezeljük, (2) aláírt MailerLite DPA, (3) a mezők csak automatizmus-feltételhez és szegmentáláshoz használhatók, levél szövegébe nem kerülnek.
 
