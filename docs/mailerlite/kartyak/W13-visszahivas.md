@@ -8,14 +8,14 @@ Aki az appban visszahívást kér, azonnal kap egy rövid levelet: köszönjük,
 
 | Workflow | Trigger (*joins group*) | Sablon | Tárgy | Előnézet | Blokkterv |
 |---|---|---|---|---|---|
-| `W13a Visszahívás – szemészet` | `szem_allapot_visszahivas` | szemészet | Megkaptuk a kérésed – hamarosan hívunk 📞 | 1 munkanapon belül jelentkezünk. | blokkok/W13a-1.md |
-| `W13b Visszahívás – plasztika` | `pla_allapot_visszahivas` | plasztika | Megkaptuk a kérésed – hamarosan hívunk 📞 | 1 munkanapon belül jelentkezünk. | blokkok/W13b-1.md |
-| `W13c Visszahívás – esztétika` | `esz_allapot_visszahivas` | plasztika | Megkaptuk a kérésed – hamarosan hívunk 📞 | 1 munkanapon belül jelentkezünk. | blokkok/W13c-1.md |
+| `W13a Visszahívás – szemészet` | `szem_allapot_visszahivas` | szemészet | Megkaptuk a kérésed – hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13a-1.md |
+| `W13b Visszahívás – plasztika` | `pla_allapot_visszahivas` | plasztika | Megkaptuk a kérésed – hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13b-1.md |
+| `W13c Visszahívás – esztétika` | `esz_allapot_visszahivas` | plasztika | Megkaptuk a kérésed – hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13c-1.md |
 
 Mindhárom: **ismételt belépés NEM**, egyetlen lépés: Email (azonnal).
 - **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`
 
-⚠️ Az „1 munkanapon belül” ígéretet a recepcióval egyeztetni kell. Ha egy kérést nem hívtunk vissza időben, arra a Hub / Mail Alert riasztson.
+⚠️ A „24 órán belül” a weboldal (/kapcsolat) ígéretével egyezik – a recepcióval egyeztetni, tartható-e hétvégén is. **Ez kritikus:** a Growth Compass szerint a Saint James negatív Google-véleményeinek közel fele (10/21) arról szól, hogy „nem érhetők el, nem hívnak vissza”. Ha egy kérést 24 órán belül nem hívtunk vissza, arra a Hub / Mail Alert riasszon.
 
 ## Chrome-os építés – prompt
 > [Szabályok: ne aktiválj workflow-t, ne küldj levelet, ne importálj és ne törölj feliratkozót, ne változtass fiók-, számlázási vagy domain-beállítást. Ha egy lépés nem egyezik a leírással, állj meg és írd le az eltérést.]
