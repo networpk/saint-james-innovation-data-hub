@@ -14,7 +14,7 @@ Ezek eddig is kimentek. Csak technikai javítás történt: saját foglaló és 
 
 | Levél | Mi változott | Állapot |
 |---|---|---|
-| W02a-1 foglalás visszaigazolás | cím elírás javítva, PDF-ek saját tárhelyen | 🟡 |
+| W02a-1 foglalás visszaigazolás | cím elírás javítva, PDF-ek saját tárhelyen, szövegblokkok összevonva; a parkolási óradíj kivéve (a weboldalon nem szerepel): kiírható-e? | 🟡 |
 | W02b-1 emlékeztető | ÁSZF-link saját tárhelyen | 🟡 |
 | W03-1…5 új páciens sorozat | visszahívás-link, UTM, W03-4/5 tárgy gondolatjel nélkül | 🟡 |
 | W08-1 szemészeti tájékoztató | nincs | 🟡 |

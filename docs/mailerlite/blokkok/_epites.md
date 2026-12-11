@@ -32,3 +32,9 @@ Kb. 15–25 perc levelenként, 17 levélre **5–7 óra** Chrome-ban (a sablon u
 
 ## Írásjelek (2026-12-11)
 A levelek szövegében, tárgyában és előnézetében **nem használunk gondolatjelet** (– vagy —) mondatközi írásjelként, mert AI-szövegre utal. Helyette vessző, pont vagy kettőspont. Számtartományban (pl. 68–84, 3–5 nap) maradhat. Ha a forrásszövegben mégis gondolatjel van, a blokkterv szerinti (javított) változatot építsd.
+
+## Térközök (2026-12-11)
+- Az egymás után jövő szövegsorokat (alcímmel együtt) **egy szövegblokkba** építsd, a bekezdések között egy Enterrel. Új blokk csak kép, gomb, H2 címsor vagy elválasztó előtt kezdődik.
+- Az alcím (pl. „Parkolás”) félkövér sor a szövegblokkon belül, nem külön blokk.
+- A szövegblokkok felső és alsó belső margója (padding) **10 px**. A bekezdések között ne legyen üres sor.
+- A már megépült leveleket is így igazítsd: vond össze az egymás utáni szövegblokkokat, és állítsd 10 px-re a margót.
