@@ -38,6 +38,8 @@ Ezek eddig is kimentek. Csak technikai javítás történt: saját foglaló és 
 |---|---|---|
 | W11-N3b „Kire bízod magad?” (előnézet: `elonezet/W11-N3b.png`) | az orvosok hozzájárulása az idézethez és a fotóhoz; „hét plasztikai sebész” pontos-e | 🟡 |
 
+| W03-1b…5b új páciens sorozat új dizájnnal (előnézet: `elonezet/W03-3b.png`) | az eredeti szöveg rendezve, egy gomb levelenként; új tények a weboldalról (ISO, diák- és vidéki kedvezmény, egészségpénztár); a „gyorsan fogynak az időpontok” mondat kimaradt, mert nem ellenőrizhető; az 5. levél fő gombja a visszahívás | 🟡 |
+
 ## 4. Tervezett tartalmi irány (az ügyféltől, 2026-12-11)
 - Egy levél, egy téma, egy gomb. Minden levél egy kérdésre válaszol: fáj-e, mennyi a felépülés, mikor vezethetek vagy sportolhatok, mennyibe kerül, van-e részletfizetés, mit jelent a 10 év garancia.
 - Bizalomépítés csapatszinten: nem egy orvost mutatunk be, hanem a teljes csapatot, a folyamatot és a klinikát.
