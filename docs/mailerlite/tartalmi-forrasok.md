@@ -9,8 +9,32 @@ A levelek tartalmi hiányait ezekből töltjük ki: **saját weboldalak** (lassj
 - **Visszahívás-ígéret a weboldalon:** „kollégánk 24 órán belül keresni fogja”.
 - **Vélemények (Google, 233 db):** dicséret: kedves, gondoskodó személyzet (79/108), elégedett eredmény (56), bizalom a sebészben (43). **Panasz: nem érhetők el, nem hívnak vissza (10/21 negatívból).** → visszahívás-riasztás prioritás.
 
+## Weboldalak teljes átnézése (2026-12-11)
+Mindkét oldal minden oldala letöltve és feldolgozva (lassjol.hu 62, saintjameshungary.hu 84 oldal, sitemap alapján).
+
+**Közös (mindkét oldal):**
+- 2009 óta működik, több tízezer sikeres beavatkozás; a nemzetközi (máltai) Saint James Kórházcsoport tagja.
+- Cím: 1034 Budapest, Bécsi út 68–84.; recepcio@stjameshospital.hu; +36 1 788 2927.
+- Parkolás: saját mélygarázs, előzetes egyeztetéssel, díjköteles; busz és villamos a közelben.
+- Vidékről érkezőknek részletes útmutató és 5 000 Ft utazási támogatás (több oldalon is szerepel, a szemészeti és a plasztikai oldalakon is).
+
+**Szemészet (lassjol.hu):**
+- 10 év újrakezelési garancia a lézeres látásjavításnál (térítésmentes korrekció, feltételekkel; a garancia oldal részletezi).
+- ISO 9001:2015 tanúsítás, steril műtő.
+- Diákoknak 10 000 Ft kedvezmény a lézeres kezelés árából; a kedvezmények összevonhatók.
+- Egészségpénztári kártya elfogadva, 20% adó-visszatérítés igényelhető.
+- Klinikaigazgató főorvos: Dr. Perényi Kristóf.
+
+**Plasztika és esztétika (saintjameshungary.hu):**
+- „Tapasztalt, nemzetközi hátterű orvosok”, „modern technológia és diszkrét ellátás”, „természetes, harmonikus végeredmény”.
+- A sebészeket asszisztensek, aneszteziológusok és páciens-koordinátorok támogatják, az előkészítéstől az utógondozásig.
+- Rendszeres kontrollvizsgálatok, utógondozási protokoll, steril műtéti környezet.
+- Részletfizetés (a részletfizetés oldal szerint): 10% foglaláskor, 40% a műtét előtti napokban, a többi a beavatkozás után; írásos szerződéssel, a páciens-koordinátorral egyeztetve.
+- Dr. Bulyovszky István: 2006-ban végzett a Semmelweis Egyetemen, 10+ éve plasztikai sebész; mell-, hasplasztika, zsírleszívás, fenékplasztika.
+- A weboldal magázódik („Ön”), a levelek hangneme vegyes (a legtöbb tegeződik, a régi foglalási levelek magázódnak). A végső átnézéskor egységesíteni kell.
+
 ## Óvatosan / ne használjuk
 - Vényköteles hatóanyag neve (pl. „Botox”) marketinglevélben: ne.
 - Árak: a weboldalon több helyen **ellentmondásosak** (pl. mellnagyobbítás 1,59 M vs 1,69 M; PRF+mikrotű 130e vs 100e; alsó szemhéj 650e vs 350e). Amíg nincs egységesítve, levélben ne írjunk konkrét árat. Ezt érdemes a weboldalon javítani.
 - Részletfizetés: az oldalak között ellentmondásos leírás → levélben csak „szakaszos fizetés” általánosan, vagy semmi.
-- „Vidéki pácienseknek 5000 Ft utazási támogatás”: csak a szemhéjplasztika oldalon szerepel – használat előtt egyeztetni.
+- Parkolási díj (óradíj): egyik weboldalon sem szerepel, ezért levélben csak „díjköteles, előzetes egyeztetéssel”.
