@@ -27,3 +27,13 @@ Minden levél ezekből az elemekből épül. Minta: `elonezet/W13b.png` és `elo
 
 ## Képtár
 `kepek/` (ActiveCampaignből) és `kepek/orvosok/` (kerek portrék, csapatsor). Mind a `https://saintjamesalkalamssagi.lovable.app/email/…` címen érhető el a publikálás után.
+
+## Sávos háttér (duotone, 2026-12-11)
+A levél szakaszai teljes szélességű, váltakozó hátterű sávokban ülnek. Minta: `elonezet/W13b-duotone.png`.
+- **Fehér** `#ffffff`: fejléc, nyitócím, nyitókép, csapat.
+- **Világos homok** `#faf6f1`: lépések, gomb és aláírás.
+- **Homok** `#f3e9de`: a fő tartalom (kérdések, „így kísérünk végig”, idézetek).
+- Két szomszédos sáv sosem azonos színű. Legfeljebb ez a három tónus, más szín nem.
+- A sáv a MailerLite-ban a blokk vagy szakasz háttérszíne (Block settings → Background color), teljes szélességben, 24–30 px felső és alsó belső margóval. A külön bézs doboz helyett maga a sáv a háttér.
+- A szöveg mindhárom tónuson #333, a címek #3a2a28: a kontraszt mindegyiken megfelelő.
+- A lábléc marad a barna `#b39579`.
