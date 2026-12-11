@@ -174,6 +174,9 @@ Javasolt megoldás (jogásszal/adatvédelmi tisztviselővel jóváhagyatva):
 Az esztétikai cég (ceginformacio.hu, 2026-12-11): **Saint James Aesthetic Kft.** (Saint James Aesthetic Korlátolt Felelősségű Társaság), 1034 Budapest, Bécsi út 68–84., cégjegyzékszám 01-09-434063, adószám 32624223-2-41, főtevékenység 8622 szakorvosi járóbeteg-ellátás.
 A szemészeti cég (ÁSZF): **Saint James Eye Clinic Hungary Kft.**, 1034 Budapest, Bécsi út 68–84., cégjegyzékszám 01-09-439235.
 
+### Esztétika a MailerLite-ban (döntés 2026-12-11)
+Minden esztétikai lead (foglalás, félbehagyott foglalás, visszahívás) átmegy a MailerLite-ba, saját `esz_*` csoportokba, `uzletag = esztetika` mezővel. Esztétikai lead nem kerül `pla_*` vagy `szem_*` csoportba, így a plasztikai és szemészeti sorozatokat nem indítja el. Esztétikai sorozat még nincs – ha kell, külön kártyán tervezzük. Adatkezelő: a D10 szerint a Saint James Aesthetic Kft. (a számlázó cég), a plasztikával azonos lábléccel.
+
 ### Kvízválaszok (döntés 2026-12-10)
 A megrendelő döntése: a kvízválaszok (korcsoport, tompalátás, távoli/közeli dioptria, szemüveghasználat, várandósság) átkerülnek a MailerLite `kviz_*` mezőibe. Ez egészségügyi adat (GDPR 9. cikk). Feltételek élesítés előtt: (1) a kvíz jelenlegi jelölőnégyzete csak „Elfogadom az adatkezelési tájékoztatóban foglaltakat” – a tájékoztatónak kifejezetten tartalmaznia kell, hogy a válaszokat e-mail-tájékoztatás személyre szabására a MailerLite-ban kezeljük, (2) aláírt MailerLite DPA, (3) a mezők csak automatizmus-feltételhez és szegmentáláshoz használhatók, levél szövegébe nem kerülnek.
 

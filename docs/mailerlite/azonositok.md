@@ -54,6 +54,9 @@ Beépített: name, last_name, phone (+ city, company, country, state, z_i_p).
 | pla_lista_foglalas | 206487208235894623 |
 | pla_allapot_felbehagyott | 206487208270497170 |
 | pla_allapot_visszahivas | 206543593107621403 |
+| esz_lista_foglalas | 206544010469180865 |
+| esz_allapot_felbehagyott | 206544010471278026 |
+| esz_allapot_visszahivas | 206544010469180867 |
 | pla_flow_nurture | 206487208723481748 |
 | pla_referenciak | 206487208765425406 |
 | pla_lista_weboldal | 206489305852413569 |
