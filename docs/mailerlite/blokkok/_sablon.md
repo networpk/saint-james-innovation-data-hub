@@ -27,5 +27,5 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
 - A lábléc-blokk szövegei magyarul (a blokkban átírva, ha a fiók nyelve nem állítható magyarra):
   - „Azért kapod ezt a levelet, mert feliratkoztál a Saint James hírlevelére vagy időpontot kértél nálunk.”
   - „Leiratkozás” (a {$unsubscribe} link), „Böngészőben megnyitás” ha van
-- Közösségi ikonok: Facebook https://facebook.com/saintjameshungary, Instagram https://instagram.com/saintjameshungary; a YouTube ikont töröld, ha nincs csatorna, vagy add meg a csatorna linkjét
+- Közösségi ikonok: Facebook https://facebook.com/saintjameshungary, Instagram https://instagram.com/saintjameshungary, YouTube https://www.youtube.com/@saintjameshungary_yt
 - A lábléc háttérszíne maradhat a barna (#b39579 körül), a szöveg fehér
