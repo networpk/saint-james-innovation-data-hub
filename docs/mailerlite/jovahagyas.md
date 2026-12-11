@@ -24,7 +24,7 @@ Ezek eddig is kimentek. Csak technikai javítás történt: saját foglaló és 
 ## 2. Új levelek (nincs ActiveCampaign-előzményük, ezeket mi írtuk)
 | Levél | Mit kell jóváhagyni | Állapot |
 |---|---|---|
-| W13a/b/c visszahívás visszaigazolás | a „24 órán belül felhívunk” ígéretet a recepció tartani tudja-e | 🟡 |
+| W13a/b/c visszahívás visszaigazolás (új dizájn: recepciós fotó, 3 lépés, előre végiggondolható kérdések; előnézet: `elonezet/W13b.png`) | a „24 órán belül felhívunk” ígéretet a recepció tartani tudja-e; a plasztikai levélben a hét sebész fotója, az esztétikaiban Dr. Lipták Eszter fotója és rövidített idézete | 🟡 |
 | W14a/b plasztikai foglalás + emlékeztető | szöveg | 🟡 |
 | W15a/b esztétikai foglalás + emlékeztető | a foglalt kezelés neve kiírható-e (jogi) | 🟡 |
 | W16-1…2 félbehagyott esztétikai foglalás | szöveg, bőrgyógyász szakorvos említése | 🟡 |
