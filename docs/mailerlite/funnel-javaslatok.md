@@ -70,3 +70,11 @@ Alap: AC kampánystatisztika (`level-fejlesztesi-javaslatok.md`) + a W03 belép�
   4. 1–3 konkrét módosítási javaslat (új tárgysor, új levél, ág) + A/B terv.
   5. Jóváhagyás után: szöveg és blokkterv elkészítése, Chrome-os vagy kézi beépítés, majd a következő hónapban mérés.
 - Ehhez érdemes egy ütemezett, havi feladatot beállítani, ami a fenti riportot elkészíti.
+
+
+## Visszahívás mint második konverzió (2026-12-11)
+Az appban már nem csak időpontot lehet foglalni, hanem visszahívást is kérni. Ez a bizonytalanabb érdeklődőnek alacsonyabb küszöb, ezért a levelekben is meg kell jelennie.
+- **Konverzió = foglalás VAGY visszahívás-kérés.** Mérésnél (Hub, havi riport) a kettőt külön is és együtt is nézzük.
+- **Minden levélben két út:** fő gomb a foglalásra, alatta szöveges link a visszahívásra. A visszahívás az ár- és félelem-témájú leveleknél (W03-4, W03-5) kerülhet előre, ha az A/B teszt ezt igazolja.
+- **Visszahívást kérők útja:** kilépnek a nurture-ből (W03 feltétel), és csak egy rövid „hamarosan hívunk” levelet kapnak (javaslat, új workflow): mit kérdezünk majd, mire készüljön, a recepció telefonszáma. Ha 3 munkanapon belül nem lett foglalás, a recepció feladatlistájára kerül, nem újabb marketinglevél jön.
+- **Plasztika:** a W11 „Visszahívást kérek” gombjai eddig a szemészeti lassjol.hu-ra mutattak; most a `/idopont/plasztika?mod=visszahivas` oldalra visznek. A plasztikai visszahívásnak még nincs külön MailerLite-csoportja – ha a W11-ben is ki akarjuk léptetni őket, az appban kell egy `pla_allapot_visszahivas` csoport.
