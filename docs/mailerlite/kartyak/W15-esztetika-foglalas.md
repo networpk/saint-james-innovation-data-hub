@@ -14,7 +14,7 @@ A W02 mintájára, a esztétikai kezelés foglalásaira. **Átmeneti megoldás**
 - **Ismételt belépés:** IGEN
 - **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`
 1. **Condition:** mező `uzletag` = `esztetika`? NEM → vége
-2. **Email** – tárgy: `Foglalásod visszaigazolása 📅` · előnézet: `Időpont, helyszín, parkolás – minden egy helyen.` · blokkterv: `blokkok/W15a-1.md` · sablon: plasztika
+2. **Email** – tárgy: `Foglalásod visszaigazolása 📅` · előnézet: `Időpont, helyszín, parkolás egy helyen.` · blokkterv: `blokkok/W15a-1.md` · sablon: plasztika
 
 ## W15b – Emlékeztető 1 nappal előtte
 - **Név:** `W15b Esztétika foglalás emlékeztető`

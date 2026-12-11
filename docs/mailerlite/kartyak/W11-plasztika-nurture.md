@@ -25,9 +25,9 @@ A foglaló app minden plasztikai leadet (félbehagyott és befejezett foglalást
      4. Delay 7 nap
      5. Email – `Ismerd meg plasztikai sebészeinket` · előnézet: `Tapasztalat, precizitás és empátia minden beavatkozás mögött.` · blokkterv: `blokkok/W11-N3.md`
      6. Delay 3 nap
-     7. Email – `Még gondolkodsz a beavatkozáson? Segítünk dönteni.` · előnézet: `Diszkrét, prémium környezetben várunk – csak egy konzultáció választ el.` · blokkterv: `blokkok/W11-N4.md`
+     7. Email – `Még gondolkodsz a beavatkozáson? Segítünk dönteni.` · előnézet: `Diszkrét, prémium környezetben várunk. Csak egy konzultáció választ el.` · blokkterv: `blokkok/W11-N4.md`
      8. Delay 7 nap
-     9. Email – `Tegyük meg a következő lépést – veled együtt` · előnézet: `Ha készen állsz a változásra, itt a legjobb helyen vagy.` · blokkterv: `blokkok/W11-N5.md`
+     9. Email – `Tegyük meg együtt a következő lépést` · előnézet: `Ha készen állsz a változásra, itt a legjobb helyen vagy.` · blokkterv: `blokkok/W11-N5.md`
    - **NEM (női / ismeretlen ág)**
      1. Email – `Plasztikai beavatkozások egyedi igényekre szabva` · előnézet: `Modern klinika, elismert plasztikai sebészek` · blokkterv: `blokkok/W11-N1.md`
      2. Delay 3 nap
@@ -37,7 +37,7 @@ A foglaló app minden plasztikai leadet (félbehagyott és befejezett foglalást
      6. Delay 3 nap
      7. Email – `Még gondolkodsz a beavatkozáson? Segítünk dönteni.` · blokkterv: `blokkok/W11-N4.md`
      8. Delay 7 nap
-     9. Email – `Tegyük meg a következő lépést – veled együtt` · blokkterv: `blokkok/W11-N5.md`
+     9. Email – `Tegyük meg együtt a következő lépést` · blokkterv: `blokkok/W11-N5.md`
 
 A két ág 3–5. levele **azonos** (AC-ben is az volt), csak az 1–2. levél tér el kissé.
 

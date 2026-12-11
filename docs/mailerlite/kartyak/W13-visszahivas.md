@@ -8,9 +8,9 @@ Aki az appban visszahívást kér, azonnal kap egy rövid levelet: köszönjük,
 
 | Workflow | Trigger (*joins group*) | Sablon | Tárgy | Előnézet | Blokkterv |
 |---|---|---|---|---|---|
-| `W13a Visszahívás – szemészet` | `szem_allapot_visszahivas` | szemészet | Megkaptuk a kérésed – hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13a-1.md |
-| `W13b Visszahívás – plasztika` | `pla_allapot_visszahivas` | plasztika | Megkaptuk a kérésed – hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13b-1.md |
-| `W13c Visszahívás – esztétika` | `esz_allapot_visszahivas` | plasztika | Megkaptuk a kérésed – hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13c-1.md |
+| `W13a Visszahívás – szemészet` | `szem_allapot_visszahivas` | szemészet | Megkaptuk a kérésed, hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13a-1.md |
+| `W13b Visszahívás – plasztika` | `pla_allapot_visszahivas` | plasztika | Megkaptuk a kérésed, hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13b-1.md |
+| `W13c Visszahívás – esztétika` | `esz_allapot_visszahivas` | plasztika | Megkaptuk a kérésed, hamarosan hívunk 📞 | 24 órán belül jelentkezünk. | blokkok/W13c-1.md |
 
 Mindhárom: **ismételt belépés NEM**, egyetlen lépés: Email (azonnal).
 - **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`

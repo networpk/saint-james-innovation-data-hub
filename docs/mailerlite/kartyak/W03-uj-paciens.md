@@ -23,12 +23,12 @@ Forgalom: az elmúlt 3 hónapban **3 297 belépő** – ez a legfontosabb workfl
 8. **Condition:** feliratkozó **tagja-e** a `szem_allapot_idopont_foglalva` **VAGY** a `szem_allapot_visszahivas` csoportnak? (MailerLite: két feltétel „Any / bármelyik” kapcsolással)
    - **IGEN** → vége (foglalt vagy visszahívást kért – a recepció keresi, nem kell emlékeztető)
    - **NEM** →
-     9. **Email 4** – tárgy: `Ne maradj le – nézzük át együtt a lehetőségeidet.` · blokkterv: `blokkok/W03-4.md`
+     9. **Email 4** – tárgy: `Ne maradj le, nézzük át együtt a lehetőségeidet!` · blokkterv: `blokkok/W03-4.md`
      10. **Delay:** 7 nap
      11. **Condition:** ugyanaz, mint a 8. lépésben (`szem_allapot_idopont_foglalva` VAGY `szem_allapot_visszahivas`)?
          - **IGEN** → vége
          - **NEM** →
-           12. **Email 5** – tárgy: `Ne maradj le – nézzük át együtt a lehetőségeidet.` · blokkterv: `blokkok/W03-5.md`
+           12. **Email 5** – tárgy: `Ne maradj le, nézzük át együtt a lehetőségeidet!` · blokkterv: `blokkok/W03-5.md`
            13. **Delay:** 7 nap
            14. vége ⚠️ *AC-ben itt leiratkoztatás van – lásd Eltérések 2.*
 
@@ -38,8 +38,8 @@ Forgalom: az elmúlt 3 hónapban **3 297 belépő** – ez a legfontosabb workfl
 | 1 | Egy lépéssel közelebb az élesebb látáshoz | Modern klinika, szakértő csapat, éles látás. | blokkok/W03-1.md | 323 |
 | 2 | 5 tény, ami segíthet, hogy visszanyerd látásod | Biztonság, szakértelem és prémium környezet. | blokkok/W03-2.md | 324 |
 | 3 | Következő lépés: személyes alkalmassági vizsgálat | – | blokkok/W03-3.md | 325 |
-| 4 | Ne maradj le – nézzük át együtt a lehetőségeidet. | – | blokkok/W03-4.md | 326 |
-| 5 | Ne maradj le – nézzük át együtt a lehetőségeidet. | – | blokkok/W03-5.md | 327 |
+| 4 | Ne maradj le, nézzük át együtt a lehetőségeidet! | – | blokkok/W03-4.md | 326 |
+| 5 | Ne maradj le, nézzük át együtt a lehetőségeidet! | – | blokkok/W03-5.md | 327 |
 
 A forrás-HTML-ekben (`levelek/`, csak referencia) elvégzett cserék: `%EMAIL%` → `{$email}`, `%UNSUBSCRIBELINK%` → `{$unsubscribe}`, `%SENDER-INFO-SINGLELINE%` → a klinika címe szövegesen, az AC betűtípus-stíluslap hivatkozása törölve. Linkek (időpontfoglaló, lassjol.hu, saintjameshungary.hu, Facebook, Instagram) változatlanok.
 

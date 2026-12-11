@@ -15,7 +15,7 @@
 3. **Email** – `Folytatod a foglalást?` · előnézet: `Ott folytathatod, ahol abbahagytad.` · blokkterv: `blokkok/W16-1.md` · sablon: plasztika
 4. **Delay:** 3 nap
 5. **Condition:** mint a 2. lépés. IGEN → vége
-6. **Email** – `Első lépés: egy kötetlen konzultáció` · előnézet: `Megbeszéljük, mit szeretnél elérni – őszintén.` · blokkterv: `blokkok/W16-2.md` · sablon: plasztika
+6. **Email** – `Első lépés: egy kötetlen konzultáció` · előnézet: `Megbeszéljük, mit szeretnél elérni.` · blokkterv: `blokkok/W16-2.md` · sablon: plasztika
 
 ⚠️ Csak akkor indul, ha az appban a félbehagyott-szinkron kapcsoló be van kapcsolva, és az adatkezelési tájékoztató lefedi a félbehagyott foglalás e-mail címének használatát.
 
