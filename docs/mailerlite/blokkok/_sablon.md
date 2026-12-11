@@ -33,3 +33,7 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
   - „Leiratkozás” (a {$unsubscribe} link), „Böngészőben megnyitás” ha van
 - Közösségi ikonok: Facebook https://facebook.com/saintjameshungary, Instagram https://instagram.com/saintjameshungary, YouTube https://www.youtube.com/@saintjameshungary_yt
 - A lábléc háttérszíne maradhat a barna (#b39579 körül), a szöveg fehér
+
+
+## Esztétika (2026-12-11)
+Az esztétikai levelek (W13c, W15, W16, W17) a **plasztika** sablonváltozatot használják (Saint James Aesthetic Kft. lábléc a D10 jogi döntés után), csak az aláírás más: „a Saint James esztétikai csapata”.

@@ -17,7 +17,8 @@ Az AC-ben ez **egy** automatizmus: foglalás → azonnal visszaigazolás → vá
 - **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`
 
 Lépések:
-1. **Email** – tárgy: `Online foglalás visszaigazoló email 📅` · előnézet: `Tájékoztató` · blokkterv: `blokkok/W02a-1.md`
+1. **Condition:** mező `uzletag` = `szemeszet`? NEM → vége ⚠️ *(2026-12-11: az `idopont_datum` mezőt a plasztikai és esztétikai foglalás is kitölti – e nélkül nekik is a szemészeti visszaigazoló menne. Ők a W14 / W15-öt kapják.)*
+2. **Email** – tárgy: `Online foglalás visszaigazoló email 📅` · előnézet: `Tájékoztató` · blokkterv: `blokkok/W02a-1.md`
 
 ## W02b – Emlékeztető 1 nappal az időpont előtt
 - **Név:** `W02b Foglalás előtti emlékeztető`
@@ -26,7 +27,8 @@ Lépések:
 - **Feladó:** mint fent
 
 Lépések:
-1. **Email** – tárgy: `Emlékeztető: holnap várjuk szemészeti vizsgálatra 📅` · előnézet: `Időpont, helyszín és parkolási információk egy helyen.` · blokkterv: `blokkok/W02b-1.md`
+1. **Condition:** mező `uzletag` = `szemeszet`? NEM → vége (ugyanazért, mint a W02a-ban)
+2. **Email** – tárgy: `Emlékeztető: holnap várjuk szemészeti vizsgálatra 📅` · előnézet: `Időpont, helyszín és parkolási információk egy helyen.` · blokkterv: `blokkok/W02b-1.md`
 
 ## Levelek
 | Workflow | Tárgy | Előnézet | Blokkterv | AC message |

@@ -11,6 +11,10 @@ Forgalom: 3 hónap alatt **159 belépő** (utolsó: 2026-10-25). Eddig összesen
 - **Ismételt belépés:** NEM
 - **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`
 
+## Kilépés foglaláskor (2026-12-11)
+A foglaló app minden plasztikai leadet (félbehagyott és befejezett foglalást is) a `pla_lista_weboldal` csoportba tesz, így a W11-et a már foglalók is elindítanák. Ezért **minden e-mail lépés elé** kerül egy feltétel:
+- **Condition:** tagja-e a `pla_lista_foglalas` VAGY `pla_allapot_visszahivas` csoportnak? IGEN → vége (foglalt vagy visszahívást kért), NEM → mehet a levél.
+
 ## Lépések
 1. **Action → Add to group:** `pla_flow_nurture`
 2. **Condition:** mező `nem` = `férfi` ⚠️ *(AC szegmens 611 tartalma nem látszik; a levélnevek – „Welcome email - férfi / női” – alapján ez a feltétel)*

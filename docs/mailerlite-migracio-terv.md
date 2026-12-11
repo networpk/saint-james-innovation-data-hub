@@ -174,6 +174,18 @@ Javasolt megoldás (jogásszal/adatvédelmi tisztviselővel jóváhagyatva):
 Az esztétikai cég (ceginformacio.hu, 2026-12-11): **Saint James Aesthetic Kft.** (Saint James Aesthetic Korlátolt Felelősségű Társaság), 1034 Budapest, Bécsi út 68–84., cégjegyzékszám 01-09-434063, adószám 32624223-2-41, főtevékenység 8622 szakorvosi járóbeteg-ellátás.
 A szemészeti cég (ÁSZF): **Saint James Eye Clinic Hungary Kft.**, 1034 Budapest, Bécsi út 68–84., cégjegyzékszám 01-09-439235.
 
+### Teljes lefedettség – új workflow-k (döntés 2026-12-11: „kell minden”)
+| Kártya | Mit fed le | Levél |
+|---|---|---|
+| W13a/b/c | visszahívás-visszaigazolás üzletáganként | 3 |
+| W14a/b | plasztikai foglalás visszaigazolás + emlékeztető | 2 |
+| W15a/b | esztétikai foglalás visszaigazolás + emlékeztető | 2 |
+| W16 | esztétikai félbehagyott foglalás | 2 |
+| W17 | esztétikai utókövetés (értékelés) + ismétlő kezelés emlékeztető | 2 |
+| W18 | plasztikai félbehagyott foglalás | 1 |
+
+Javítások ugyanekkor: W02a/b első lépése `uzletag = szemeszet` feltétel (a közös `idopont_datum` mező miatt), W11 kilép foglaláskor vagy visszahívás-kéréskor. A szemészeti félbehagyott foglalást a W03 fedi le (az app a `szem_lista_kozos`-ba is beteszi). Az új levelek szövege tervezet: tartalmi és jogi jóváhagyás kell.
+
 ### Esztétika a MailerLite-ban (döntés 2026-12-11)
 Minden esztétikai lead (foglalás, félbehagyott foglalás, visszahívás) átmegy a MailerLite-ba, saját `esz_*` csoportokba, `uzletag = esztetika` mezővel. Esztétikai lead nem kerül `pla_*` vagy `szem_*` csoportba, így a plasztikai és szemészeti sorozatokat nem indítja el. Esztétikai sorozat még nincs – ha kell, külön kártyán tervezzük. Adatkezelő: a D10 szerint a Saint James Aesthetic Kft. (a számlázó cég), a plasztikával azonos lábléccel.
 
