@@ -53,3 +53,6 @@ A két ág 3–5. levele **azonos** (AC-ben is az volt), csak az 1–2. levél t
 ## Chrome-os építés – prompt
 > [Szabályok: ne aktiválj workflow-t, ne küldj levelet, ne importálj és ne törölj feliratkozót, ne változtass fiók-, számlázási vagy domain-beállítást. Ha egy lépés nem egyezik a leírással, állj meg és írd le az eltérést.]
 > A MailerLite-ban hozz létre egy új workflow-t a mellékelt W11 kártya szerint: név, trigger, csoportba tétel, majd egy feltétel a `nem` mezőre két ággal, ágankénti 5 levéllel és várakozásokkal. Minden levélnél: tárgy és előnézet a kártyából, a levél tartalmát a **drag & drop szerkesztőben**, a „Saint James alap” sablonból indulva, a megadott blokkterv szerint blokkonként építsd fel (`blokkok/_epites.md` szerint); custom HTML-t ne használj. Mentsd, de **ne kapcsold be**. A végén írd ki a workflow URL-jét.
+
+## Férfi ág: most nem épül (2026-12-11)
+A foglaló app nem kérdezi meg a nemet, ezért a `nem` mező soha nem lesz „férfi”, és a férfi ágba senki nem kerülne (az ActiveCampaignben is összesen 3 ember jutott ide). A „Yes” ág üresen marad (a workflow ott véget ér), az F1 és F2 blokkterv megmarad későbbre. Ha az űrlapra bekerül a nem kérdése, akkor építjük meg.
