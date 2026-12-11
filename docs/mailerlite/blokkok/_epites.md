@@ -3,8 +3,7 @@
 **Döntés (2026-12-10):** a leveleket nem custom HTML-ként, hanem a MailerLite **drag & drop szerkesztőjében**, blokkonként építjük újra, hogy később bárki szerkeszteni tudja őket kód nélkül. A `levelek/*.html` fájlok csak referenciák (szöveg, linkek, színek), beilleszteni nem kell őket.
 
 ## 0. Egyszeri előkészítés (kb. 15 perc)
-1. **Képek feltöltése:** a `docs/mailerlite/kepek/` mappa 17 képét egyszer töltsd fel a MailerLite **File manager**-ébe (bármely levélszerkesztőben: kép blokk → Upload; több fájl egyszerre behúzható). Így a képek már a MailerLite tárhelyén lesznek, nem az ActiveCampaignén. A fájlnevek (`img-….png/jpeg`) egyeznek a blokktervekben szereplőkkel.
-   - Ha a Chrome-os Claude-nak nincs hozzáférése a fájlokhoz, ezt a lépést te csináld meg kézzel; a többit ő.
+1. **Képek:** mind a 17 kép és a két PDF nyilvános címen van a foglaló appban: `https://saintjamesalkalamssagi.lovable.app/email/<fájlnév>` (a blokktervekben már ezek a címek szerepelnek). A Chrome-os Claude a kép blokkban a MailerLite fájlkezelőjének „URL-ről” / „Import from URL” lehetőségével húzza be őket, így a MailerLite saját tárhelyére kerülnek. Ha ilyen lehetőség nincs, a kép blokk „Image URL” mezőjébe írja be a címet. Kézi feltöltés nem kell.
 2. **Alapsablon:** a `_sablon.md` alapján hozd létre a **„Saint James alap”** sablont (Templates → Saved templates / vagy az első levélből „Save as template”). Fejléc: logó. Lábléc: aláírás, kis logó, Facebook + Instagram ikon, a MailerLite saját lábléc-blokkja (cím + leiratkozó link).
 
 ## 1. Egy levél építése
@@ -28,5 +27,5 @@
 Kb. 15–25 perc levelenként, 17 levélre **5–7 óra** Chrome-ban (a sablon után a rövid levelek gyorsabbak). A W11 női és férfi ágának N3–N5 levelei azonosak: elég egyszer megépíteni, és a második ágba másolni (Duplicate).
 
 ## Ismert pontok
-- A W02a „Csatoltan küldjük” mondata és a kérdőív-PDF az ActiveCampaign tárhelyén van: a PDF-et is töltsd fel a File managerbe, és a gomb linkjét arra állítsd (a fájlt a `levelek/W02a-1.html` gombjából lehet letölteni).
+- A kérdőív-PDF és az ÁSZF-PDF már az app tárhelyén van (`/email/kerdoiv.pdf`, `/email/aszf.pdf`), a blokktervek ezekre mutatnak.
 - A W02a cím-sorában forrás-elírás van („Bécsi út 68-840 Budapest”) – javítva építsd: „1034 Budapest, Bécsi út 68-84.”
