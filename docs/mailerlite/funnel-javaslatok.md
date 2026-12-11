@@ -29,7 +29,14 @@ Alap: AC kampánystatisztika (`level-fejlesztesi-javaslatok.md`) + a W03 belép�
 ## 2. Tartalom
 - **Egy levél = egy üzenet = egy gomb.** A 2. levél (5 tény) túl sok; kattintás 4%.
 - **Kifogáskezelés témánként:** fáj-e, mennyi idő a felépülés, mennyibe kerül / részletfizetés, mi van ha nem vagyok alkalmas, garancia (10 év újrakezelés). Mindegyik egy rövid levél.
-- **Bizalom:** orvos-bemutatás arccal és rövid videóval (YouTube), valós páciens-vélemények (Google-értékelések idézve), számok (évente hány beavatkozás).
+- **Bizalom (csapatszinten – előre nem tudjuk, ki operál):**
+  - *A csapat:* „Ismerd meg orvosainkat” – a teljes sebészcsapat röviden (tapasztalat, beavatkozásszám, szakterület), nem egy kiválasztott orvos.
+  - *A folyamat:* „Így zajlik a nap” – érkezéstől hazamenetelig, fotókkal a klinikáról; videó a YouTube-csatornáról.
+  - *A technológia:* milyen lézer / lencse, miért biztonságos, egyszerű nyelven.
+  - *Páciens-történetek:* hozzájárulással, kor és kezelés szerint (18–44 lézer, 44+ lencse) – a kvíz-korcsoport alapján a hozzá illőt kapja.
+  - *Számok és garancia:* évente hány beavatkozás, 10 év újrakezelési garancia, Google-értékelés átlag és darabszám.
+  - *GYIK-levelek:* fáj-e, mennyi a felépülés, mikor vezethetek, mikor sportolhatok – egy levél, egy kérdés.
+  - *„Kérdezd az orvost”:* válaszolj a levélre, és egy orvosunk válaszol – csapatszinten, nem név szerint.
 - **Ár-transzparencia:** az alkalmassági vizsgálat ára és időtartama már az 1. levélben.
 - **Személyes hang:** a sorozat végén „a recepcióról” küldött, sima szöveges levél („Szívesen segítek időpontot találni – válaszolj erre a levélre”). Az ilyen levelek jellemzően jobb válaszarányt hoznak.
 - **Tárgysorok:** kérdés vagy konkrétum („Mennyi ideig tart a lézeres látásjavítás?”), nem általános („Ne maradj le”). A 4–5. levél tárgya most azonos.
