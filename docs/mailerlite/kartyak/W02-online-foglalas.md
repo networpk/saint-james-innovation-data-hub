@@ -14,7 +14,7 @@ Az AC-ben ez **egy** automatizmus: foglalás → azonnal visszaigazolás → vá
   (AC-ben: a „Foglalt időpont dátuma” mező (42) létrejön vagy megváltozik. A foglaló app ezt a mezőt minden foglaláskor kitölti.)
   – Ha a MailerLite-ban ez a trigger nem érhető el: *joins group* → `szem_allapot_idopont_foglalva`, és jelezd.
 - **Ismételt belépés:** IGEN (aki később újra foglal, kapjon új visszaigazolást) – ⚠️ AC-ben nem volt engedélyezve, lásd Eltérések 1.
-- **Feladó:** `Saint James Látásjavító, Esztétikai és Plasztikai Központ` · `recepcio@stjameshospital.hu`
+- **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`
 
 Lépések:
 1. **Email** – tárgy: `Online foglalás visszaigazoló email 📅` · előnézet: `Tájékoztató` · blokkterv: `blokkok/W02a-1.md`

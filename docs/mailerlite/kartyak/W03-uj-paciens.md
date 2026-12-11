@@ -9,7 +9,7 @@ Forgalom: az elmúlt 3 hónapban **3 297 belépő** – ez a legfontosabb workfl
 - **Trigger:** *When subscriber joins a group* → `szem_lista_kozos`
   (AC-ben: „feliratkozik bármely listára” + egy szegmensszűrő, amelynek tartalmát az API nem adja ki. A foglaló app minden szemészeti leadet – kvíz, foglalás, félbehagyott foglalás – a közös listára tesz, ezért ez a megfelelője. Plasztikai lead ide soha nem kerül.)
 - **Ismételt belépés:** NEM (AC-ben a trigger egyszeri belépésű)
-- **Feladó neve:** `Saint James Látásjavító, Esztétikai és Plasztikai Központ`
+- **Feladó neve:** `Saint James Vision and Aesthetics Center`
 - **Feladó e-mail / válaszcím:** `recepcio@stjameshospital.hu` (a MailerLite megerősítő levelet küld erre a címre – a recepciónak rá kell kattintania)
 
 ## Lépések

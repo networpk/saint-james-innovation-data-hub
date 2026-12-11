@@ -9,7 +9,7 @@ Forgalom: 3 hónap alatt **39 belépő** (utolsó: 2026-12-06). Az 1. levél nag
 - **Trigger:** *When subscriber joins a group* → `pla_referenciak`
   (AC-ben: feliratkozik a „Saint James - Plasztika - Referencia porál feliratkozók” (25) listára – külső forrás, lásd D9.)
 - **Ismételt belépés:** NEM
-- **Feladó:** `Saint James Látásjavító, Esztétikai és Plasztikai Központ` · `recepcio@stjameshospital.hu`
+- **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`
 
 ## Lépések
 1. **Email** – `Hozzáférés a referencia galériához 🖼️` · előnézet: `Köszönjük a feliratkozást!` · blokkterv: `blokkok/W12-1.md`

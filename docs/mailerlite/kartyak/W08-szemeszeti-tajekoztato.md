@@ -9,7 +9,7 @@ Forgalom: 3 hónap alatt **75 belépő**.
 - **Trigger:** *When subscriber joins a group* → `szem_lista_tajekoztato`
   (AC-ben: feliratkozik a „Lássjól - Szemészeti tájékoztató feliratkozók” (26) listára.)
 - **Ismételt belépés:** NEM
-- **Feladó:** `Saint James Látásjavító, Esztétikai és Plasztikai Központ` · `recepcio@stjameshospital.hu`
+- **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`
 
 ## Lépések
 1. **Email** – tárgy: `Szemészeti tájékoztató` · előnézet: `Köszönjük a feliratkozást!` · blokkterv: `blokkok/W08-1.md`

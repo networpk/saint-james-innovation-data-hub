@@ -9,7 +9,7 @@ Forgalom: 3 hónap alatt **159 belépő** (utolsó: 2026-10-25). Eddig összesen
 - **Trigger:** *When subscriber joins a group* → `pla_lista_weboldal`
   (AC-ben: feliratkozik a „Website Leads - Saintjameshungary.hu” (20) listára. Ezt a listát nem a foglaló app tölti – lásd D9.)
 - **Ismételt belépés:** NEM
-- **Feladó:** `Saint James Látásjavító, Esztétikai és Plasztikai Központ` · `recepcio@stjameshospital.hu`
+- **Feladó:** `Saint James Vision and Aesthetics Center` · `recepcio@stjameshospital.hu`
 
 ## Lépések
 1. **Action → Add to group:** `pla_flow_nurture`

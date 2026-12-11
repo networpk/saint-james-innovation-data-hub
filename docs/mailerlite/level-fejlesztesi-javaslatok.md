@@ -28,7 +28,7 @@ Számok: AC-kampánystatisztika, 2026-12-10 (kiküldés / egyedi megnyitás / eg
 ### Mind a workflow-kra érvényes
 1. **Nincs megszólítás.** Egyik élő levél sem használja a keresztnevet (csak `%EMAIL%` volt benne). → „Kedves {$name}!” a levelek elején (a foglaló app küldi a nevet).
 2. **Nincs UTM a linkeken.** A levelekből érkező látogatás és foglalás a Hubban nem látszik e-mail forrásként. → minden linkre `utm_source=mailerlite&utm_medium=email&utm_campaign=<workflow>&utm_content=<levél>`.
-3. **Hosszú feladónév:** „Saint James Látásjavító, Esztétikai és Plasztikai Központ” – a postafiókban levágódik, és a szemészeti levélnél a „Plasztikai” is látszik. → szemészet: „Saint James Szemészet”, plasztika: „Saint James Plasztika”.
+3. **Hosszú feladónév:** „Saint James Látásjavító, Esztétikai és Plasztikai Központ” – a postafiókban levágódik, és a szemészeti levélnél a „Plasztikai” is látszik. → szemészet: „Saint James Szemészet”, plasztika: „Saint James Plasztika”. **Megoldva (2026-12-11):** a feladónév és a lábléc egységesen „Saint James Vision and Aesthetics Center” (az ÁSZF szerinti márkanév), a láblécben a cégnévvel (Saint James Eye Clinic Hungary Kft.).
 4. **Képek és PDF-ek az ActiveCampaign tárhelyén** – az AC lemondása után eltűnnek (ezt az élesítés előtt mindenképp megoldjuk, nem csak javaslat).
 
 ### W03 Új páciens (a legnagyobb forgalom)
