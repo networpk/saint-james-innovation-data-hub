@@ -13,8 +13,7 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
 - (üres – ide jönnek a levél blokkjai)
 
 ## Lábléc
-- **Szöveg:** Üdvözlettel, / **Saint James Vision and **
-- **Szöveg:** **Aesthetics Center**
+- **Szöveg:** Üdvözlettel, / **Saint James Vision and Aesthetics Center**
 - **Kép:** `https://saintjamesalkalamssagi.lovable.app/email/img-65bb14f157.png` — link: https://saintjameshungary.hu/ | width:
 - **Közösségi ikonok:** Fb (https://facebook.com/saintjameshungary), Ig (https://instagram.com/saintjameshungary)
 - **Szöveg:** Sent to: {$email}
