@@ -23,3 +23,6 @@
 ## Chrome-os építés – prompt
 > [Szabályok: ne aktiválj workflow-t, ne küldj levelet, ne importálj és ne törölj feliratkozót, ne változtass fiók-, számlázási vagy domain-beállítást. Ha egy lépés nem egyezik a leírással, állj meg és írd le az eltérést.]
 > Hozd létre a W17 workflow-t a kártya szerint. A leveleket a **drag & drop szerkesztőben**, a megadott „Saint James alap” sablonváltozatból indulva, a blokkterv szerint blokkonként építsd fel (`blokkok/_epites.md`); custom HTML-t ne használj. Mentsd, de **ne kapcsold be**. A végén írd ki a workflow URL-jét.
+
+## Új dizájn (2026-12-11)
+A levelek a blokkok/_dizajn.md szerint készülnek (sávos háttér, ikonképek, fotó, egy fő gomb). **A tárgy és az előnézet-szöveg a blokkterv fejlécében van, az az érvényes**, ha eltér a fenti táblázattól.

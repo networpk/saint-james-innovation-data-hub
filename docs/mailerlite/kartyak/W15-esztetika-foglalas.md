@@ -28,3 +28,6 @@ A csak visszahívást kérők nem kapják meg, mert nincs `idopont_datum`.
 ## Chrome-os építés – prompt
 > [Szabályok: ne aktiválj workflow-t, ne küldj levelet, ne importálj és ne törölj feliratkozót, ne változtass fiók-, számlázási vagy domain-beállítást. Ha egy lépés nem egyezik a leírással, állj meg és írd le az eltérést.]
 > Hozd létre a W15a és W15b workflow-t a kártya szerint; mindkettő első lépése az `uzletag` = `esztetika` feltétel. A leveleket a **drag & drop szerkesztőben**, a megadott „Saint James alap” sablonváltozatból indulva, a blokkterv szerint blokkonként építsd fel (`blokkok/_epites.md`); custom HTML-t ne használj. Mentsd, de **ne kapcsold be**. A végén írd ki a workflow URL-jét.
+
+## Új dizájn (2026-12-11)
+A levelek a blokkok/_dizajn.md szerint készülnek (sávos háttér, ikonképek, fotó, egy fő gomb). **A tárgy és az előnézet-szöveg a blokkterv fejlécében van, az az érvényes**, ha eltér a fenti táblázattól.

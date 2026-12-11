@@ -13,7 +13,7 @@ Minden levél ezekből az elemekből épül. Minta: `elonezet/W13b.png` és `elo
 1. **Fejléc:** logó középen (a sablonból).
 2. **Nyitócím (H1, Playfair Display, középre):** maga a kérdés vagy az üzenet, max. 6 szó. Pl. „Kire bízod magad?”, „Megkaptuk, hamarosan hívunk!”.
 3. **Bevezető (középre, 1–2 mondat):** megszólítással, a lényeg félkövérrel.
-4. **Nyitókép:** valódi fotó, 562 px, lekerekített sarok.
+4. **Nyitókép:** valódi fotó, 540 px (a MailerLite ennél szélesebbet nem enged; lekerekített sarok nincs).
 5. **Lépések (3 oszlop):** ikonkép 52 px (`kepek/ikonok/`: ikon-kesz, ikon-telefon, ikon-naptar; barna kör fehér jellel, a még előttünk álló lépés fehér kör barna jellel). Emojit ne, mert a színe nem állítható, félkövér cím, egysoros magyarázat. Folyamat bemutatására.
 6. **Bézs doboz (#f5ede4):** a levél fő tartalma vagy a gyakori kérdések. Kérdések dőlt Playfair betűvel, idézőjelben.
 7. **Idézetkártya:** kerek portré (120 px) balra, dőlt idézet + név + szakterület jobbra. Csak a weboldalon szereplő mondat.

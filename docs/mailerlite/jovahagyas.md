@@ -31,6 +31,8 @@ Ezek eddig is kimentek. Csak technikai javítás történt: saját foglaló és 
 | W17-1…2 esztétikai utókövetés | 100 napos emlékeztető ideje (orvosok), Google-értékelés link | 🟡 |
 | W18-1 félbehagyott plasztikai foglalás | szöveg | 🟡 |
 
+> A 2. táblázat levelei (W14–W18) 2026-12-11-én új dizájnt kaptak: fotó, lépések ikonokkal, sávos háttér. A W15a és W16-2 Dr. Lipták Eszter rövidített idézetét és fotóját használja (hozzájárulás kell).
+
 ## 3. Átdolgozott levelek (új változat a régi helyett vagy A/B tesztben)
 | Levél | Mit kell jóváhagyni | Állapot |
 |---|---|---|
