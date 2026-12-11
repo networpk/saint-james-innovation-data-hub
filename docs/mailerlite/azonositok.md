@@ -53,6 +53,7 @@ Beépített: name, last_name, phone (+ city, company, country, state, z_i_p).
 | szem_lista_tajekoztato | 206488301118424166 |
 | pla_lista_foglalas | 206487208235894623 |
 | pla_allapot_felbehagyott | 206487208270497170 |
+| pla_allapot_visszahivas | 206543593107621403 |
 | pla_flow_nurture | 206487208723481748 |
 | pla_referenciak | 206487208765425406 |
 | pla_lista_weboldal | 206489305852413569 |
