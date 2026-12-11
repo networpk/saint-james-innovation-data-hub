@@ -21,4 +21,11 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
 - Betűtípusok: címsor **Playfair Display**, szöveg **Work Sans** (ha a MailerLite-ban nincs, a legközelebbi: Georgia / Arial)
 - Gomb: a forrás-HTML színeivel (lásd `levelek/W03-1.html`, `es-button` stílus) – a Chrome-os Claude olvassa ki onnan a háttér- és szövegszínt
 - Tartalomszélesség: 650 px
-- A lábléc leiratkozó linkje a MailerLite saját „Unsubscribe” elemével, a cím a fiók-adatokból
+- A lábléc a MailerLite saját lábléc-blokkja; az adatait a fiókból veszi. Beállítandó (Account settings → Company / fiók adatai):
+  - Cégnév: **Saint James Vision and Aesthetics Center** (a lábléc szövegében alatta: Saint James Eye Clinic Hungary Kft.)
+  - Cím: **1034 Budapest, Bécsi út 68–84.**, Magyarország
+- A lábléc-blokk szövegei magyarul (a blokkban átírva, ha a fiók nyelve nem állítható magyarra):
+  - „Azért kapod ezt a levelet, mert feliratkoztál a Saint James hírlevelére vagy időpontot kértél nálunk.”
+  - „Leiratkozás” (a {$unsubscribe} link), „Böngészőben megnyitás” ha van
+- Közösségi ikonok: Facebook https://facebook.com/saintjameshungary, Instagram https://instagram.com/saintjameshungary; a YouTube ikont töröld, ha nincs csatorna, vagy add meg a csatorna linkjét
+- A lábléc háttérszíne maradhat a barna (#b39579 körül), a szöveg fehér
