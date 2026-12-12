@@ -45,7 +45,7 @@ Ezek eddig is kimentek. Csak technikai javítás történt: saját foglaló és 
 ## 4. Tervezett tartalmi irány (az ügyféltől, 2026-12-11)
 - Egy levél, egy téma, egy gomb. Minden levél egy kérdésre válaszol: fáj-e, mennyi a felépülés, mikor vezethetek vagy sportolhatok, mennyibe kerül, van-e részletfizetés, mit jelent a 10 év garancia.
 - Bizalomépítés csapatszinten: nem egy orvost mutatunk be, hanem a teljes csapatot, a folyamatot és a klinikát.
-- Életkor szerinti tartalom: a kvíz alapján 18–44 év lézeres, 44 év felett lencsecserés tartalom.
+- Életkor szerinti tartalom: az alkalmassági űrlap alapján 18–44 év lézeres, 44 év felett lencsecserés tartalom.
 - Személyes hangú zárólevél „a recepcióról”, amire válaszolni is lehet.
 - A plasztikánál ugyanez, a plasztikai csapattal.
 
@@ -53,4 +53,4 @@ Ezekhez a szövegeket az ügyfél küldi. Beépítés előtt ellenőrizzük a fe
 
 ## Nyitott jogi kérdések
 - D10: melyik cég az adatkezelő (Saint James Eye Clinic Hungary Kft. / Saint James Aesthetic Kft.), mi kerül a láblécbe.
-- Kvízadatok (korcsoport, dioptria, várandósság stb.) használata célzásra: adatkezelési tájékoztató kiegészítése.
+- Az alkalmassági űrlap adatai (korcsoport, dioptria, várandósság stb.) használata célzásra: adatkezelési tájékoztató kiegészítése.
