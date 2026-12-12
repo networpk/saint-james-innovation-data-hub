@@ -1,8 +1,7 @@
 # Saint James alap – sablon (MailerLite drag & drop)
 
-> **Két változat kell (terv, D10):** „Saint James alap – szemészet” és „Saint James alap – plasztika”. A kettő csak a láblécben tér el: a szemészetiben a Saint James Eye Clinic Hungary Kft., a plasztikaiban az esztétikai cég neve és címe áll (a cégnevek a jogi jóváhagyás után kerülnek be; addig a lábléc a márkanevet mutatja). Jóváhagyás utáni lábléc-szöveg:
-> - szemészet: „Saint James Vision and Aesthetics Center · Saint James Eye Clinic Hungary Kft. · 1034 Budapest, Bécsi út 68-84. · +36 1 788 2927”
-> - plasztika: „Saint James Vision and Aesthetics Center · Saint James Aesthetic Kft. · 1034 Budapest, Bécsi út 68-84. · +36 1 788 2927”. W02, W03, W08 → szemészeti; W11, W12 → plasztikai.
+> **Lábléc-cégnév (döntés 2026-12-12, D10):** minden üzletág levelei a **Saint James Eye Clinic Hungary Kft.** nevén mennek (szemészet, plasztika, esztétika egyaránt). A két alapsablon („– szemészet”, „– plasztika”) lábléce azonos, csak a fejléc logójának linkje és az aláírás tér el.
+> Lábléc-sor: „Saint James Vision and Aesthetics Center · Saint James Eye Clinic Hungary Kft. · 1034 Budapest, Bécsi út 68-84. · +36 1 788 2927”
 
 Egyszer kell megépíteni (Templates → Create template → Drag & drop), utána minden levél ebből indul.
 
@@ -25,7 +24,7 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
 - Gomb: a forrás-HTML színeivel (lásd `levelek/W03-1.html`, `es-button` stílus) – a Chrome-os Claude olvassa ki onnan a háttér- és szövegszínt
 - Tartalomszélesség: 650 px
 - A lábléc a MailerLite saját lábléc-blokkja; az adatait a fiókból veszi. Beállítandó (Account settings → Company / fiók adatai):
-  - Cégnév: **Saint James Vision and Aesthetics Center** – Kft-nevet NEM írunk ki, amíg az adatkezelési tájékoztató alapján nem tisztázott, melyik cég az adatkezelő (az AC-ban sem szerepelt Kft a láblécben 2025 közepe óta)
+  - Cégnév: **Saint James Eye Clinic Hungary Kft.** (D10, 2026-12-12); a márkanév („Saint James Vision and Aesthetics Center”) a lábléc-sor elején marad
   - Cím: **1034 Budapest, Bécsi út 68-84.**, Magyarország
 - A lábléc-blokk szövegei magyarul (a blokkban átírva, ha a fiók nyelve nem állítható magyarra):
   - „Azért kapod ezt a levelet, mert feliratkoztál a Saint James hírlevelére vagy időpontot kértél nálunk.”
@@ -36,4 +35,4 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
 
 
 ## Esztétika (2026-12-11)
-Az esztétikai levelek (W13c, W15, W16, W17) a **plasztika** sablonváltozatot használják (Saint James Aesthetic Kft. lábléc a D10 jogi döntés után), csak az aláírás más: „a Saint James esztétikai csapata”.
+Az esztétikai levelek (W13c, W15, W16, W17) a **plasztika** sablonváltozatot használják (a lábléc ugyanaz: Saint James Eye Clinic Hungary Kft., D10), csak az aláírás más: „a Saint James esztétikai csapata”.

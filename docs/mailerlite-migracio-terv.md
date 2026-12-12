@@ -163,7 +163,9 @@ Nem építjük újra, de a leveleiket HTML-ben elmentjük (`docs/mailerlite/arch
 ### Egy fiók két üzletágra (döntés 2026-12-11)
 A szemészet és a plasztika ugyanabból a MailerLite-fiókból megy, ugyanazzal a feladóval (`Saint James Látásjavító, Esztétikai és Plasztikai Központ` · `recepcio@stjameshospital.hu`, ahogy az AC-ban is). Az üzletágat a csoportok (`szem_…` / `pla_…`) és az `uzletag` mező választja szét. Következmények: (1) a leiratkozás fiókszintű – aki egy plasztikai levélből leiratkozik, szemészeti levelet sem kap többé; ha ez nem kívánt, a leiratkozó oldalon témánkénti (csoport alapú) beállítás kell, ezt élesítés előtt a MailerLite-ban meg kell nézni; (2) a feliratkozói limitbe a két üzletág együtt számít; (3) a hírlevél-kampányokat mindig üzletág-csoportra kell célozni, sosem „minden feliratkozó”-ra.
 
-### Adatkezelő üzletáganként (nyitott, jogi jóváhagyás kell – D10)
+### Adatkezelő üzletáganként (D10 – eldöntve 2026-12-12)
+**Döntés:** minden hírlevél és automatikus levél adatkezelője és küldője a **Saint James Eye Clinic Hungary Kft.**, mindhárom üzletágban; a MailerLite-szerződő fél és a DPA aláírója is ő. A láblécben ez a cégnév áll. Teendő: a két weboldal adatkezelési tájékoztatóját ehhez igazítani (Rella / jogász), és jogásszal megerősíteni, hogy a plasztikai és esztétikai leadek (számlázó: Saint James Aesthetic Kft.) marketingcélú kezelése így rendben van.
+A korábbi helyzetleírás és javaslat (háttérként):
 Helyzet (2026-12-11): a szemészetet a Saint James Eye Clinic Hungary Kft. üzemelteti (ÁSZF); a plasztikát egy külön esztétikai cég számlázza, de a szemészet munkatársai kezelik. Az AC-ban a lábléc 2025 közepéig „Saint James Hospital Hungary KFT.”, azóta „Saint James Vision & Aesthetic Center” volt – egyik sem a tényleges adatkezelő.
 Javasolt megoldás (jogásszal/adatvédelmi tisztviselővel jóváhagyatva):
 1. **Egy MailerLite-fiók**, a szerződő fél (és a MailerLite DPA aláírója) az Eye Kft.
@@ -358,7 +360,7 @@ Javaslat (2026-12-10): a foglalás-visszaigazolást és az időpont előtti eml�
 
 | # | Mit | Ki | Határidő |
 |---|---|---|---|
-| D1 | MailerLite csomag kiválasztása (névjegyszám a szűrés után; **egyedi HTML-szerkesztő** és több feladó kell-e) | Te | dec. 12. |
+| D1 | ✅ (2026-12-12) „Mehet a nagy csomag”: a legmagasabb (Advanced) csomag, ~15 000 feliratkozóra. A megvásárlás a fiókgazda feladata (számlázás). | Te | dec. 25. előtt |
 | D2 | Feladó domain(ek) és DNS-hozzáférés (SPF, DKIM, DMARC) – szemészet és plasztika külön feladónéven. **Döntés: a DNS-t csak a végén, az élesítés előtt állítjuk** (F4b). | Te + domain-kezelő | az élesítés előtti hét |
 | D3 | A 9, 5, 75 sz. („EZT HASZNÁLJUK”, „Ne kapcsold ki!”) inaktív automatizmusok sorsa | Te / marketing | dec. 12. |
 | D4 | Lencsés remarketing (59) tartalma – a lézeres levelek másolatai, új szöveg kell-e | marketing | jan. 9. |

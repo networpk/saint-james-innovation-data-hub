@@ -52,5 +52,5 @@ Ezek eddig is kimentek. Csak technikai javítás történt: saját foglaló és 
 Ezekhez a szövegeket az ügyfél küldi. Beépítés előtt ellenőrizzük a fenti szabályok szerint, és ide kerülnek a 2. táblázatba.
 
 ## Nyitott jogi kérdések
-- D10: melyik cég az adatkezelő (Saint James Eye Clinic Hungary Kft. / Saint James Aesthetic Kft.), mi kerül a láblécbe.
+- D10: ✅ eldöntve (2026-12-12): minden levél a Saint James Eye Clinic Hungary Kft. nevén megy, ez áll a láblécben. Nyitott: adatkezelési tájékoztatók igazítása, jogászi megerősítés.
 - Az alkalmassági űrlap adatai (korcsoport, dioptria, várandósság stb.) használata célzásra: adatkezelési tájékoztató kiegészítése.
