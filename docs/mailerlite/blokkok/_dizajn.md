@@ -37,3 +37,6 @@ A levél szakaszai teljes szélességű, váltakozó hátterű sávokban ülnek.
 - A sáv a MailerLite-ban a blokk vagy szakasz háttérszíne (Block settings → Background color), teljes szélességben, 24–30 px felső és alsó belső margóval. A külön bézs doboz helyett maga a sáv a háttér.
 - A szöveg mindhárom tónuson #333, a címek #3a2a28: a kontraszt mindegyiken megfelelő.
 - A lábléc marad a barna `#b39579`.
+
+## Tényblokk (2026-12-12)
+A három tényoszlop egységes formája: nagy szám/kulcsszó Playfair Display 30 px #643e3c, alatta kis nagybetűs címke 11 px #b39579, alatta leírás 13 px #5a4a48; az oszlopok között 1 px #dccbb8 elválasztó vonal. Kész HTML: `blokkok/_tenyek-blokk.html`, minta: `elonezet/tenyek-blokk.png`. A tartalom levelenként cserélhető, a forma nem.
