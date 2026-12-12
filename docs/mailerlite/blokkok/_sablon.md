@@ -1,8 +1,8 @@
 # Saint James alap – sablon (MailerLite drag & drop)
 
 > **Két változat kell (terv, D10):** „Saint James alap – szemészet” és „Saint James alap – plasztika”. A kettő csak a láblécben tér el: a szemészetiben a Saint James Eye Clinic Hungary Kft., a plasztikaiban az esztétikai cég neve és címe áll (a cégnevek a jogi jóváhagyás után kerülnek be; addig a lábléc a márkanevet mutatja). Jóváhagyás utáni lábléc-szöveg:
-> - szemészet: „Saint James Vision and Aesthetics Center · Saint James Eye Clinic Hungary Kft. · 1034 Budapest, Bécsi út 68–84. · +36 1 788 2927”
-> - plasztika: „Saint James Vision and Aesthetics Center · Saint James Aesthetic Kft. · 1034 Budapest, Bécsi út 68–84. · +36 1 788 2927”. W02, W03, W08 → szemészeti; W11, W12 → plasztikai.
+> - szemészet: „Saint James Vision and Aesthetics Center · Saint James Eye Clinic Hungary Kft. · 1034 Budapest, Bécsi út 68-84. · +36 1 788 2927”
+> - plasztika: „Saint James Vision and Aesthetics Center · Saint James Aesthetic Kft. · 1034 Budapest, Bécsi út 68-84. · +36 1 788 2927”. W02, W03, W08 → szemészeti; W11, W12 → plasztikai.
 
 Egyszer kell megépíteni (Templates → Create template → Drag & drop), utána minden levél ebből indul.
 
@@ -18,7 +18,7 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
 - **Közösségi ikonok:** Facebook (https://www.facebook.com/saintjameshungary), Instagram (https://www.instagram.com/saintjameshungary/), YouTube (https://www.youtube.com/@saintjameshungary_yt), TikTok (https://www.tiktok.com/@saintjameshungary)
 - **Szöveg:** Sent to: {$email}
 - **Szöveg:** [Unsubscribe]({$unsubscribe})
-- **Szöveg:** Saint James Vision and Aesthetics Center · 1034 Budapest, Bécsi út 68–84. · +36 1 788 2927
+- **Szöveg:** Saint James Vision and Aesthetics Center · 1034 Budapest, Bécsi út 68-84. · +36 1 788 2927
 
 ## Stílus
 - Betűtípusok: címsor **Playfair Display**, szöveg **Work Sans** (ha a MailerLite-ban nincs, a legközelebbi: Georgia / Arial)
@@ -26,7 +26,7 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
 - Tartalomszélesség: 650 px
 - A lábléc a MailerLite saját lábléc-blokkja; az adatait a fiókból veszi. Beállítandó (Account settings → Company / fiók adatai):
   - Cégnév: **Saint James Vision and Aesthetics Center** – Kft-nevet NEM írunk ki, amíg az adatkezelési tájékoztató alapján nem tisztázott, melyik cég az adatkezelő (az AC-ban sem szerepelt Kft a láblécben 2025 közepe óta)
-  - Cím: **1034 Budapest, Bécsi út 68–84.**, Magyarország
+  - Cím: **1034 Budapest, Bécsi út 68-84.**, Magyarország
 - A lábléc-blokk szövegei magyarul (a blokkban átírva, ha a fiók nyelve nem állítható magyarra):
   - „Azért kapod ezt a levelet, mert feliratkoztál a Saint James hírlevelére vagy időpontot kértél nálunk.”
   - „Leiratkozás” (a {$unsubscribe} link), „Böngészőben megnyitás” ha van

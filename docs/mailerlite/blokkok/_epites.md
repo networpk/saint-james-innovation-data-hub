@@ -31,7 +31,7 @@ Kb. 15–25 perc levelenként, 17 levélre **5–7 óra** Chrome-ban (a sablon u
 - A W02a cím-sorában forrás-elírás van („Bécsi út 68-840 Budapest”) – javítva építsd: „1034 Budapest, Bécsi út 68-84.”
 
 ## Írásjelek (2026-12-11)
-A levelek szövegében, tárgyában és előnézetében **nem használunk gondolatjelet** (– vagy —) mondatközi írásjelként, mert AI-szövegre utal. Helyette vessző, pont vagy kettőspont. Számtartományban (pl. 68–84, 3–5 nap) maradhat. Ha a forrásszövegben mégis gondolatjel van, a blokkterv szerinti (javított) változatot építsd.
+A levelek szövegében, tárgyában és előnézetében **nem használunk gondolatjelet** (– vagy —) mondatközi írásjelként, mert AI-szövegre utal. Helyette vessző, pont vagy kettőspont. Számtartományban (pl. 68-84, 3–5 nap) maradhat. Ha a forrásszövegben mégis gondolatjel van, a blokkterv szerinti (javított) változatot építsd.
 
 ## Térközök (2026-12-11)
 - Az egymás után jövő szövegsorokat (alcímmel együtt) **egy szövegblokkba** építsd, a bekezdések között egy Enterrel. Új blokk csak kép, gomb, H2 címsor vagy elválasztó előtt kezdődik.
