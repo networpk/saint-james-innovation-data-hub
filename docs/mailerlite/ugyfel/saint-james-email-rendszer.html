@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@300;400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;
---paper:light-dark(#ffffff,#171110);--cream:light-dark(#faf6f1,#1e1715);--sand:light-dark(#f3e9de,#2a201d);
---ink:light-dark(#3a2a28,#f3e9de);--soft:light-dark(#7a6764,#c2b1a2);--brown:light-dark(#643e3c,#e0c3a8);
---gold:light-dark(#a8875f,#c9a984);--hair:light-dark(#dccbb8,#3e302c);--card:light-dark(#ffffff,#211917);
---shadow:light-dark(0 1px 2px rgba(100,62,60,.06),0 1px 2px rgba(0,0,0,.4))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--paper:#ffffff;--cream:#faf6f1;--sand:#f3e9de;
+--ink:#3a2a28;--soft:#7a6764;--brown:#643e3c;
+--gold:#a8875f;--hair:#dccbb8;--card:#ffffff;
+--shadow:0 1px 3px rgba(100,62,60,.08)}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.7 'Work Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -94,8 +94,6 @@ a{color:inherit}
 .st.trig::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
 .st.sm{text-decoration:none;color:var(--ink)}
 .st.sm i{font:400 15px/1 'Playfair Display',Georgia,serif;font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;flex:none}
-:root[data-theme=dark] .st.sm i{color:#2a1f1d}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st.sm i{color:#2a1f1d}}
 .st.sm:hover span,.st.sm:focus-visible span{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .st.sm:focus-visible{outline:none}
 .st.wait{font:italic 400 15px/1.3 'Playfair Display',Georgia,serif;color:var(--gold)}
@@ -123,8 +121,6 @@ a{color:inherit}
 .q img{width:46px;height:46px;border-radius:50%;flex:none}
 .q span{font:italic 400 14.5px/1.45 'Playfair Display',Georgia,serif}
 .cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;background:var(--brown);color:#fff;font:500 13.5px/1 'Work Sans',sans-serif;letter-spacing:.02em;padding:0 20px;border-radius:4px;text-decoration:none}
-:root[data-theme=dark] .cta{color:#2a1f1d}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cta{color:#2a1f1d}}
 .cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .nocta{margin-top:auto;font:italic 400 14px/1.4 'Playfair Display',Georgia,serif;color:var(--soft)}
 .note{margin-top:6px}
@@ -133,13 +129,13 @@ textarea{width:100%;font:300 16px/1.5 'Work Sans',sans-serif;border:0;border-bot
 textarea::placeholder{color:var(--soft);opacity:.7}
 textarea:focus-visible{outline:none;border-bottom-color:var(--gold)}
 /* kérdések */
-.qs{background:#643e3c;color:#f3e9de}
-.qs .kick{color:#d9bf9f}.qs h2{color:#fff}
+.qs{background:#f3e9de;color:#3a2a28}
+.qs h2{color:#643e3c}
 .qs ol{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
-.qs li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:24px 0;border-top:1px solid rgba(243,233,222,.22)}
-.qs li .n{font:400 30px/1 'Playfair Display',Georgia,serif;color:#d9bf9f}
-.qs li b{display:block;font:400 21px/1.3 'Playfair Display',Georgia,serif;color:#fff;margin-bottom:6px}
-.qs li p{margin:0;font-size:15px;color:#eadccd}
+.qs li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:24px 0;border-top:1px solid #dccbb8}
+.qs li .n{font:400 30px/1 'Playfair Display',Georgia,serif;color:#a8875f}
+.qs li b{display:block;font:400 21px/1.3 'Playfair Display',Georgia,serif;color:#643e3c;margin-bottom:6px}
+.qs li p{margin:0;font-size:15px;color:#7a6764}
 /* visszajelzés */
 .fb{background:var(--cream);text-align:center}
 .fb .narrow{margin:0 auto}
@@ -150,8 +146,8 @@ button{font:500 14px/1 'Work Sans',sans-serif;letter-spacing:.04em;background:#6
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #msg{font-size:14px;color:var(--soft)}
 #out{width:100%;text-align:left;white-space:pre-wrap;background:var(--card);padding:18px;font-size:14px;display:none}
-.foot{background:#b39579;color:#fff;text-align:center;padding:36px max(6vw,20px);font-size:13px;line-height:1.8}
-.foot .serif{font-size:20px;margin-bottom:6px}
+.foot{background:#faf6f1;color:#7a6764;border-top:1px solid #dccbb8;text-align:center;padding:36px max(6vw,20px);font-size:13px;line-height:1.8}
+.foot .serif{font-size:20px;margin-bottom:6px;color:#643e3c}
 @media(max-width:900px){.cover .wrap,.toc{grid-template-columns:minmax(0,1fr)}.cover figure{max-width:420px}.lane{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lane h3{grid-column:1/-1}.qs ol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.rules{grid-template-columns:minmax(0,1fr)}.rules div+div{border-left:0;border-top:1px solid var(--hair)}.lane{grid-template-columns:minmax(0,1fr)}.toc a{grid-template-columns:44px minmax(0,1fr)}.toc .d{display:none}.chap{grid-template-columns:minmax(0,1fr)}.chap .num{font-size:56px}.flow-top{grid-template-columns:minmax(0,1fr)}.to{padding:0 8px}.cover figure::after{inset:10px -10px -10px 10px}.facts b{font-size:38px}}
 @media(max-width:640px){.steps{flex-direction:column;align-items:flex-start;gap:8px}.to{display:none}.facts span{letter-spacing:.12em}}
@@ -219,7 +215,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <section class="band chapter alt" id="plasztika" style="background:var(--cream)"><div class="wrap" data-line="pl" data-n="03"></div></section>
 <section class="band chapter" id="esztetika"><div class="wrap" data-line="es" data-n="04"></div></section>
 <section class="band qs" id="kerdesek"><div class="wrap">
- <div class="chap" style="margin-bottom:0"><div class="num" style="color:#d9bf9f">05</div><div><div class="kick">Élesítés előtt</div><h2>Ezekre kérünk választ</h2></div></div>
+ <div class="chap" style="margin-bottom:0"><div class="num">05</div><div><div class="kick">Élesítés előtt</div><h2>Ezekre kérünk választ</h2></div></div>
  <ol>
   <li><span class="n">1</span><div><b>Megszólítás</b><p>A levelek tegezők, a foglalási levelek is. Megfelel így, vagy a foglalási leveleket magázzuk?</p></div></li>
   <li><span class="n">2</span><div><b>Orvosok</b><p>Hozzájárulnak az orvosok, hogy fotójuk és idézetük szerepeljen a levelekben? Pontos a „hét plasztikai sebész”?</p></div></li>
