@@ -148,12 +148,38 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #out{width:100%;text-align:left;white-space:pre-wrap;background:var(--card);padding:18px;font-size:14px;display:none}
 .foot{background:#faf6f1;color:#7a6764;border-top:1px solid #dccbb8;text-align:center;padding:36px max(6vw,20px);font-size:13px;line-height:1.8}
 .foot .serif{font-size:20px;margin-bottom:6px;color:#643e3c}
+
+/* adatkezelés, elvégzett munka */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.blk{padding:26px 0;border-top:1px solid var(--hair)}
+.blk h3{font-size:22px;color:var(--brown);margin-bottom:10px}
+.blk p,.blk li{font-size:15px;color:var(--soft)}
+.blk ul{margin:6px 0 0;padding-left:18px}
+.blk li{margin-bottom:4px}
+.blk b{color:var(--ink)}
+.fields{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fields span{font-size:12.5px;border:1px solid var(--hair);padding:3px 9px;border-radius:999px;color:var(--ink);background:var(--card)}
+.callout{margin-top:28px;padding:22px 26px;background:var(--sand);border-left:2px solid var(--gold);font-size:15px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-bottom:40px}
+.stats div{text-align:center;padding:26px 10px}
+.stats div+div{border-left:1px solid var(--hair)}
+.stats b{display:block;font:400 clamp(34px,3.6vw,48px)/1 'Playfair Display',Georgia,serif;color:var(--brown)}
+.stats span{display:block;margin-top:10px;font:500 11px/1.4 'Work Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.phases{list-style:none;margin:0;padding:0;counter-reset:ph}
+.phases li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:22px 0;border-top:1px solid var(--hair)}
+.phases li::before{counter-increment:ph;content:counter(ph,decimal-leading-zero);font:400 26px/1 'Playfair Display',Georgia,serif;color:var(--gold)}
+.phases b{display:block;font:400 20px/1.3 'Playfair Display',Georgia,serif;color:var(--brown);margin-bottom:4px}
+.phases p{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--hair)}}
 @media(max-width:900px){.cover .wrap,.toc{grid-template-columns:minmax(0,1fr)}.cover figure{max-width:420px}.lane{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lane h3{grid-column:1/-1}.qs ol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.rules{grid-template-columns:minmax(0,1fr)}.rules div+div{border-left:0;border-top:1px solid var(--hair)}.lane{grid-template-columns:minmax(0,1fr)}.toc a{grid-template-columns:44px minmax(0,1fr)}.toc .d{display:none}.chap{grid-template-columns:minmax(0,1fr)}.chap .num{font-size:56px}.flow-top{grid-template-columns:minmax(0,1fr)}.to{padding:0 8px}.cover figure::after{inset:10px -10px -10px 10px}.facts b{font-size:38px}}
 @media(max-width:640px){.steps{flex-direction:column;align-items:flex-start;gap:8px}.to{display:none}.facts span{letter-spacing:.12em}}
 @media print{
  @page{size:A4;margin:16mm 14mm 18mm}
- .nav,.fb,.note{display:none!important}
+ .nav,.fb,.note,.web-only{display:none!important}
+ .blk,.phases li,.stats,.callout{break-inside:avoid}
+ .two{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,1fr)}
+ #adatkezeles,#munka{break-before:page}
  body{font-size:11.5px;background:#fff}
  .band{padding:0 0 10mm}.cover{padding:0;min-height:262mm;display:flex;align-items:center;break-after:page}
  .cover .wrap{grid-template-columns:6fr 5fr}
@@ -189,17 +215,19 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
  </div>
 </header>
 <nav class="nav" aria-label="Fejezetek"><div class="scroll">
- <a href="#mukodes">Működés</a><a href="#szemeszet">Szemészet</a><a href="#plasztika">Plasztika</a><a href="#esztetika">Esztétika</a><a href="#kerdesek">Jóváhagyandó</a><a href="#visszajelzes">Visszajelzés</a>
+ <a href="#mukodes">Működés</a><a href="#szemeszet">Szemészet</a><a href="#plasztika">Plasztika</a><a href="#esztetika">Esztétika</a><a href="#adatkezeles">Adatkezelés</a><a href="#munka">Munka</a><a href="#kerdesek">Jóváhagyandó</a><a href="#visszajelzes">Visszajelzés</a>
 </div></nav>
 <section class="band toc-band"><div class="wrap toc">
- <div><div class="kick">Tartalom</div><h2 style="margin-top:14px;color:var(--brown)">Mit talál ebben a dokumentumban?</h2><p class="lead" style="margin-top:18px">Fejezetenként végigvezetjük a rendszeren. Minden levélnél látja a tárgyat, a tartalmat és a gombot, és a megjegyzésmezőbe azonnal beírhatja, mit változtatna.</p></div>
+ <div><div class="kick">Tartalom</div><h2 style="margin-top:14px;color:var(--brown)">Mit talál ebben a dokumentumban?</h2><p class="lead" style="margin-top:18px">Fejezetenként végigvezetjük a rendszeren. Minden levélnél látja a tárgyat, a tartalmat és a gombot, a végén pedig az adatkezelés leírását és az elvégzett munka összefoglalóját.</p></div>
  <ol>
   <li><a href="#mukodes"><span class="n">01</span><span class="t">Hogyan működik</span><span class="d">belépési pontok, szabályok</span></a></li>
   <li><a href="#szemeszet"><span class="n">02</span><span class="t">Szemészet</span><span class="d" id="d-sz"></span></a></li>
   <li><a href="#plasztika"><span class="n">03</span><span class="t">Plasztika</span><span class="d" id="d-pl"></span></a></li>
   <li><a href="#esztetika"><span class="n">04</span><span class="t">Esztétika</span><span class="d" id="d-es"></span></a></li>
-  <li><a href="#kerdesek"><span class="n">05</span><span class="t">Élesítés előtt</span><span class="d">6 jóváhagyandó kérdés</span></a></li>
-  <li><a href="#visszajelzes"><span class="n">06</span><span class="t">Visszajelzés</span><span class="d">megjegyzések egyben</span></a></li>
+  <li><a href="#adatkezeles"><span class="n">05</span><span class="t">Adatkezelés</span><span class="d">ki, milyen adatot, mire</span></a></li>
+  <li><a href="#munka"><span class="n">06</span><span class="t">Elvégzett munka</span><span class="d">mi készült el</span></a></li>
+  <li><a href="#kerdesek"><span class="n">07</span><span class="t">Élesítés előtt</span><span class="d">jóváhagyandó kérdések</span></a></li>
+  <li class="web-only"><a href="#visszajelzes"><span class="n">08</span><span class="t">Visszajelzés</span><span class="d">megjegyzések egyben</span></a></li>
  </ol>
 </div></section>
 <section class="band chapter alt" id="mukodes" style="background:var(--cream)"><div class="wrap">
@@ -214,8 +242,37 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <section class="band chapter" id="szemeszet"><div class="wrap" data-line="sz" data-n="02"></div></section>
 <section class="band chapter alt" id="plasztika" style="background:var(--cream)"><div class="wrap" data-line="pl" data-n="03"></div></section>
 <section class="band chapter" id="esztetika"><div class="wrap" data-line="es" data-n="04"></div></section>
+<section class="band chapter" id="adatkezeles"><div class="wrap">
+ <div class="chap"><div class="num">05</div><div><div class="kick">Adatkezelés</div><h2>Ki, milyen adatot, mire használ?</h2><p>Röviden arról, hogyan kezeli a rendszer a páciensek adatait. A jogi szöveg az adatkezelési tájékoztatóba kerül, ezt a jogász hagyja jóvá.</p></div></div>
+ <div class="two">
+  <div class="blk"><h3>Adatkezelő</h3><p>Mindhárom üzletág (szemészet, plasztika, esztétika) minden levelét a <b>Saint James Eye Clinic Hungary Kft.</b> küldi, ő az adatkezelő. A levelek láblécében ez a cégnév áll.</p></div>
+  <div class="blk"><h3>Adatfeldolgozó</h3><p>A leveleket a <b>MailerLite</b> küldi ki. Az adatfeldolgozói szerződést (DPA) a fiókban fogadjuk el. A MailerLite-ot a két weboldal adatkezelési tájékoztatójában adatfeldolgozóként tüntetjük fel.</p></div>
+  <div class="blk"><h3>Milyen adatok kerülnek át</h3><p><b>Alapadatok:</b> név, e-mail-cím, telefonszám, üzletág, foglalt időpont dátuma és kezelés, visszahívás állapota.</p>
+   <p><b>Az alkalmassági űrlapból:</b> csak ez a hat válasz, a levelek személyre szabásához:</p>
+   <div class="fields"><span>korcsoport</span><span>tompalátás</span><span>távoli dioptria</span><span>közeli dioptria</span><span>szemüveghasználat</span><span>várandósság</span></div>
+   <p style="margin-top:10px"><b>Mérés:</b> a forrás adatai (UTM), hogy lássuk, melyik hirdetés és melyik levél hozott időpontot.</p></div>
+  <div class="blk"><h3>Mi nem kerül át</h3><ul><li>Az alkalmassági űrlap többi válasza.</li><li>Leletek, kórtörténet, orvosi dokumentáció.</li><li>Fizetési adatok.</li></ul><p style="margin-top:8px">Ezek a foglaló rendszerben és a klinika saját rendszereiben maradnak.</p></div>
+  <div class="blk"><h3>Mire használjuk</h3><ul><li>Visszaigazolás és emlékeztető a foglalt időpontról.</li><li>Tájékoztató levelek az érdeklődés tárgyáról (szemészet, plasztika, esztétika).</li><li>Annak ellenőrzése, hogy valaki foglalt-e már, hogy ne kapjon felesleges levelet.</li></ul></div>
+  <div class="blk"><h3>Leiratkozás és törlés</h3><ul><li>Minden marketinglevél alján egy kattintással le lehet iratkozni.</li><li>A régi rendszerből csak az aktív, fel nem iratkozott kontaktok kerülnek át (13 194 fő). A leiratkozottak és a visszapattanó címek nem.</li><li>Kérésre a páciens adatai a MailerLite-ból törölhetők.</li></ul></div>
+  <div class="blk"><h3>Biztonság</h3><ul><li>A rendszerek titkosított kapcsolaton, API-kulccsal kapcsolódnak. A kulcsok csak a szerveren tárolódnak.</li><li>A MailerLite-fiókhoz csak a kijelölt munkatársak férnek hozzá.</li></ul></div>
+  <div class="blk"><h3>Ügyfél oldali teendő</h3><ul><li>A két weboldal adatkezelési tájékoztatójának frissítése.</li><li>Jogászi megerősítés, különösen a plasztikai és esztétikai érdeklődőkre (a szolgáltatást a Saint James Aesthetic Kft. számlázza).</li></ul></div>
+ </div>
+ <div class="callout"><b>Fontos:</b> a dioptria, a tompalátás és a várandósság egészségügyi adatnak számít. Ezek felhasználásához a páciens kifejezett hozzájárulása kell, amit az alkalmassági űrlapon kérünk be, és az adatkezelési tájékoztatóban is szerepeltetni kell. Amíg ezt a jogász nem hagyja jóvá, ezeket a mezőket levelek célzására nem használjuk.</div>
+</div></section>
+<section class="band chapter alt" id="munka" style="background:var(--cream)"><div class="wrap">
+ <div class="chap"><div class="num">06</div><div><div class="kick">Elvégzett munka</div><h2>Mi készült el?</h2><p>A régi ActiveCampaign-rendszer áthozatala mellett a teljes levelezést újraterveztük, és három üzletágra bővítettük. 2026. december 10–12. között, kb. 40 munkaórában.</p></div></div>
+ <div class="stats"><div><b>16</b><span>levélsorozat</span></div><div><b>27</b><span>újratervezett levél</span></div><div><b>13 194</b><span>aktív kontakt átvilágítva</span></div><div><b>~40</b><span>munkaóra</span></div></div>
+ <ol class="phases">
+  <li><div><b>Felmérés és migrációs terv</b><p>A régi rendszer exportja és átvilágítása: 29 227 kontakt, a listák, automatizmusok és levelek. Ütemterv, döntési pontok, a lista–csoport párosítás.</p></div></li>
+  <li><div><b>A MailerLite alapjai</b><p>29 csoport, 21 egyedi mező, két alapsablon, egységes lábléc magyar feliratokkal és közösségi ikonokkal, márkaszínek, budapesti időzóna.</p></div></li>
+  <li><div><b>Levélsorozatok</b><p>5 élő automatizmus átköltöztetve, 11 új sorozat felépítve (visszahívás, plasztikai és esztétikai foglalás, félbehagyott foglalás, utókövetés). Minden emlékeztető előtt kilépési feltétel, hogy a foglaló ne kapjon felesleges levelet.</p></div></li>
+  <li><div><b>Levélrendszer és dizájn</b><p>Saját dizájnrendszer (sávos háttér, ikonok, tényblokk), 9 egyedi ikon, a sebészcsapat portréi. Mind a 27 levél újratervezve, a szövegek a weboldalak tényei alapján, mobilra optimalizálva, minden linken méréssel.</p></div></li>
+  <li><div><b>Foglaló rendszer bekötése</b><p>A foglaló alkalmazás közvetlenül a MailerLite-ba ír, kapcsolóval (régi rendszer, mindkettő, új rendszer). Két új feliratkozó-űrlap a weboldalakra, esztétikai és visszahívási csoportok, automatikus tesztekkel ellenőrizve.</p></div></li>
+  <li><div><b>Ellenőrzés és dokumentáció</b><p>Minden levél asztali és mobil nézetben átnézve, ez a rendszerleírás, jóváhagyási lista, élesítési terv.</p></div></li>
+ </ol>
+</div></section>
 <section class="band qs" id="kerdesek"><div class="wrap">
- <div class="chap" style="margin-bottom:0"><div class="num">05</div><div><div class="kick">Élesítés előtt</div><h2>Ezekre kérünk választ</h2></div></div>
+ <div class="chap" style="margin-bottom:0"><div class="num">07</div><div><div class="kick">Élesítés előtt</div><h2>Ezekre kérünk választ</h2></div></div>
  <ol>
   <li><span class="n">1</span><div><b>Megszólítás</b><p>A levelek tegezők, a foglalási levelek is. Megfelel így, vagy a foglalási leveleket magázzuk?</p></div></li>
   <li><span class="n">2</span><div><b>Orvosok</b><p>Hozzájárulnak az orvosok, hogy fotójuk és idézetük szerepeljen a levelekben? Pontos a „hét plasztikai sebész”?</p></div></li>
@@ -226,7 +283,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
  </ol>
 </div></section>
 <section class="band fb" id="visszajelzes"><div class="wrap narrow">
- <div class="kick">06 · Visszajelzés</div>
+ <div class="kick">08 · Visszajelzés</div>
  <h2>Megjegyzések egyben</h2>
  <p>Minden levélkártya alján van egy megjegyzésmező. Amit beír, ebben a böngészőben megmarad. Ha végzett, a gombbal egyben kimásolhatja az összes megjegyzést, és elküldheti nekünk.</p>
  <div class="fbrow"><button id="copy" type="button">Megjegyzések másolása</button><span id="msg" aria-live="polite"></span><div id="out"></div></div>
