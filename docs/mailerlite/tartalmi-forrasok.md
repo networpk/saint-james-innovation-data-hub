@@ -38,3 +38,10 @@ Mindkét oldal minden oldala letöltve és feldolgozva (lassjol.hu 62, saintjame
 - Árak: a weboldalon több helyen **ellentmondásosak** (pl. mellnagyobbítás 1,59 M vs 1,69 M; PRF+mikrotű 130e vs 100e; alsó szemhéj 650e vs 350e). Amíg nincs egységesítve, levélben ne írjunk konkrét árat. Ezt érdemes a weboldalon javítani.
 - Részletfizetés: az oldalak között ellentmondásos leírás → levélben csak „szakaszos fizetés” általánosan, vagy semmi.
 - Parkolási díj (óradíj): egyik weboldalon sem szerepel, ezért levélben csak „díjköteles, előzetes egyeztetéssel”.
+
+## SMILE Pro (lassjol.hu/visumax-smile-pro, 2026-12-12)
+- ZEISS VisuMax 800 femtoszekundumos lézer (Carl Zeiss AG), lebeny nélküli eljárás, kb. 2 mm-es nyílás.
+- Lézeres kezelési idő szemenként 8 másodperc. FDA- és CE-engedély. Világszerte több mint 10 millió kezelés.
+- Felépülés: a legtöbben 24–72 órán belül jelentős javulás; könnyű séta másnap, intenzív sport kb. 1 hét múlva. Kontroll: másnap, 1 hét, 2 hónap, 6 hónap.
+- Rövidlátásra és cilinderességre. Alkalmasságot a vizsgálat dönti el.
+- Tilos: „a világ legjobb technológiája” és más igazolhatatlan felsőfok; ár és kedvezmény (a weboldalon 100 000 Ft-os akció) levélben nem.
