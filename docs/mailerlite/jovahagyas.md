@@ -40,6 +40,8 @@ Ezek eddig is kimentek. Csak technikai javítás történt: saját foglaló és 
 
 | W03-1b…5b új páciens sorozat új dizájnnal (előnézet: `elonezet/W03-3b.png`) | az eredeti szöveg rendezve, egy gomb levelenként; új tények a weboldalról (ISO, diák- és vidéki kedvezmény, egészségpénztár); a „gyorsan fogynak az időpontok” mondat kimaradt, mert nem ellenőrizhető; az 5. levél fő gombja a visszahívás | 🟡 |
 
+| W02a, W02b, W08, W11-N1/N2/N4/N5, W12-1/2 új dizájnnal (`blokkok/*b.md`, 2026-12-12) | az eredeti szövegek rendezve, egy gomb levelenként, ikonsor és tényblokk; **a foglalási levelek (W02a/b) is tegezőek lettek**, a többi levéllel egységesen (eddig magázók voltak); W02b-ből kikerült a parkolási óradíj | 🟡 |
+
 ## 4. Tervezett tartalmi irány (az ügyféltől, 2026-12-11)
 - Egy levél, egy téma, egy gomb. Minden levél egy kérdésre válaszol: fáj-e, mennyi a felépülés, mikor vezethetek vagy sportolhatok, mennyibe kerül, van-e részletfizetés, mit jelent a 10 év garancia.
 - Bizalomépítés csapatszinten: nem egy orvost mutatunk be, hanem a teljes csapatot, a folyamatot és a klinikát.

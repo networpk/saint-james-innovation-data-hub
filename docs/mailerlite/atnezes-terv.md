@@ -11,10 +11,10 @@ Sorrend: előbb a még meg nem épült levelek (így a Chrome-os Claude eleve az
 | 5 | W16-1…2 félbehagyott esztétikai foglalás | nincs kép | fotó, „mire számíts” lépések, 1 gomb | ✅ új terv kész |
 | 6 | W17-1…2 esztétikai utókövetés | nincs kép | személyes hang, értékelés-gomb | ✅ új terv kész |
 | 7 | W18-1 félbehagyott plasztikai foglalás | nincs kép | csapatsor, lépések, 1 gomb | ✅ új terv kész |
-| 8 | W12-1…2 referenciák | 17 és 36 szó | előtte/utána galéria-link, 1 gomb | ⬜ |
+| 8 | W12-1…2 referenciák | 17 és 36 szó | előtte/utána galéria-link, 1 gomb | ✅ új terv kész (2026-12-12) |
 | 9 | W03-1…5 új páciens (legnagyobb forgalom) | 2 gomb levelenként | 1 gomb, kérdésenként egy téma, életkor szerinti ág | ✅ B változat kész (W03-1b…5b), életkor szerinti ág az ügyfél szövegeire vár |
-| 10 | W02a/b szemészeti foglalás | sok szöveg | lépések, „mit hozz” doboz | ⬜ |
-| 11 | W08 tájékoztató | 23 szó | ⬜ | ⬜ |
-| 12 | W11 többi levele | 100–194 szó, 2 gomb | rövidítés, 1 gomb, kérdésenként egy téma | ⬜ |
+| 10 | W02a/b szemészeti foglalás | sok szöveg | lépések, „mit hozz” doboz | ✅ új terv kész (2026-12-12) |
+| 11 | W08 tájékoztató | 23 szó | ⬜ | ✅ új terv kész (2026-12-12) |
+| 12 | W11 többi levele | 100–194 szó, 2 gomb | rövidítés, 1 gomb, kérdésenként egy téma | ✅ új terv kész (2026-12-12) |
 
 A már megépült leveleknél az új változat A/B tesztben versenyezhet a régivel. Minden új szöveg a jovahagyas.md-be kerül.
