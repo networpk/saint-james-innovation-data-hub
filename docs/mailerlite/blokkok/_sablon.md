@@ -29,7 +29,8 @@ Egyszer kell megépíteni (Templates → Create template → Drag & drop), után
   - Cím: **1034 Budapest, Bécsi út 68-84.**, Magyarország
 - A lábléc-blokk szövegei magyarul (a blokkban átírva, ha a fiók nyelve nem állítható magyarra):
   - „Azért kapod ezt a levelet, mert feliratkoztál a Saint James hírlevelére vagy időpontot kértél nálunk.”
-  - „Leiratkozás” (a {$unsubscribe} link), „Böngészőben megnyitás” ha van
+  - „Leiratkozás” (a {$unsubscribe} link), „Megnyitás böngészőben” csak a láblécben
+- **A levél tetején nincs „Böngészőben megnyitás” sor** (2026-12-12): a sablon felső Preheader-blokkja rejtett (a MailerLite-ban a kuka ikon elrejti, nem törli). Új levélnél ne kapcsold vissza.
 - Közösségi ikonok: Facebook, Instagram, YouTube és TikTok, a linkek a 18. sorban. A TikTok-ikon a MailerLite közösségi blokkjában külön hozzáadható (Social links → + TikTok).
 - A lábléc háttérszíne maradhat a barna (#b39579 körül), a szöveg fehér
 

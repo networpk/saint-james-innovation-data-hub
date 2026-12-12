@@ -38,3 +38,10 @@ A levelek szövegében, tárgyában és előnézetében **nem használunk gondol
 - Az alcím (pl. „Parkolás”) félkövér sor a szövegblokkon belül, nem külön blokk.
 - A szövegblokkok felső és alsó belső margója (padding) **10 px**. A bekezdések között ne legyen üres sor.
 - A már megépült leveleket is így igazítsd: vond össze az egymás utáni szövegblokkokat, és állítsd 10 px-re a margót.
+
+## Állapot (2026-12-12): utolsó építési kör
+- A „b” blokkterv szerint megépült a 9 régi levél: W02a, W02b, W08, W11-N1, W11-N2, W11-N4, W11-N5, W12-1, W12-2. A tárgy és az előnézet-szöveg a blokkterv fejlécéből jön. Az ikonsorok a `_ikon-oszlopok.html`, a W08 tényblokkja a `_tenyek-blokk.html` szerkezetével készült (fix 52 px ikonok). Lábléc: „SJ lábléc”. A workflow-khoz, várakozásokhoz, feltételekhez nem nyúltunk.
+- A fejléc-logó linkje a plasztikai levelekben (W11, W12) `https://saintjameshungary.hu`, a szemészetiekben `https://lassjol.hu`.
+- A felső „Böngészőben megnyitás” sor mind a 27 levélben és a két alapsablonban rejtett (MailerLite „Preheader is hidden” állapot). A lábléci „Megnyitás böngészőben” link megmaradt, levelenként egyszer.
+- Ellenőrzés: mind a 27 levél előnézete (felső link nincs, lábléci link 1×, gondolatjel 0, ikonok 52 px), a 9 újraépített levél asztali (700 px) és mobil (375 px) nézetben is.
+- Nyitva: W11-N4 mobilon a „beavatkozásokat” szó az ikonsorban szótag nélkül törik („beavatkozások / at”), feltételes elválasztás (`&shy;`) kellene bele; a W17-1-ben még nincs Google-értékelés link; a W11-N3 csapatfotója változatlan.
