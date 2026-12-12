@@ -40,3 +40,8 @@ A levél szakaszai teljes szélességű, váltakozó hátterű sávokban ülnek.
 
 ## Tényblokk (2026-12-12)
 A három tényoszlop egységes formája: nagy szám/kulcsszó Playfair Display 30 px #643e3c, alatta kis nagybetűs címke 11 px #b39579, alatta leírás 13 px #5a4a48; az oszlopok között 1 px #dccbb8 elválasztó vonal. Kész HTML: `blokkok/_tenyek-blokk.html`, minta: `elonezet/tenyek-blokk.png`. A tartalom levelenként cserélhető, a forma nem.
+
+## Ikonos oszlopok (2026-12-12)
+Előnyök, kedvezmények, „mit kapsz” felsorolások: 3 oszlop, mindegyikben 52 px ikonkép (barna kör, fehér jel), alatta félkövér cím 15 px #3a2a28, alatta leírás 13 px #5a4a48. Kész HTML: `blokkok/_ikon-oszlopok.html`, minta: `elonezet/ikon-oszlopok.png`.
+Elérhető ikonok (`/email/ikonok/`): ikon-kesz, ikon-telefon, ikon-naptar, ikon-diak, ikon-auto, ikon-kartya, ikon-tortenet, ikon-garancia, ikon-minoseg.
+Szabály: ha az oszlop fő üzenete egy szám (2009, 10 év), a Tényblokk formát használd; ha egy előny vagy lehetőség, az ikonos oszlopot.
